@@ -1,0 +1,5 @@
+Photos from Wikimedia Commons, resized to 800 px wide.
+
+beagle-lost.jpg: File:Our friend beagle Richard (2584431954).jpg by Nickolas Titkov from Moscow, Russian Federation, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Our_friend_beagle_Richard_(2584431954).jpg
+beagle-found.jpg: File:Our friend beagle Richard (2601514288).jpg by Nickolas Titkov from Moscow, Russian Federation, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Our_friend_beagle_Richard_(2601514288).jpg
+tabby.jpg: File:Orange Tabby Cat 2.jpg by Kalel Tonatiuh, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Orange_Tabby_Cat_2.jpg
