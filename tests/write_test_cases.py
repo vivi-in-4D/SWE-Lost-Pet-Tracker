@@ -15,8 +15,8 @@ TEST_FILES = ("test_verify_and_access.py", "test_report_lost_pet.py", "test_site
 WIDTH = 100
 LABEL_WIDTH = 33
 
-PLATFORM = "Windows 10 or Ubuntu, Python 3.11 or newer"
-DATABASE = ("PostgreSQL 18, with the separate database lostpet_test built from lost-pet-database.sql "
+PLATFORM = "Windows 10, Python 3.14"
+DATABASE = ("PostgreSQL 18.6, with the separate database lostpet_test built from lost-pet-database.sql "
             "(the same tables as the real database).")
 ENVIRONMENTS = {
     "DatabaseTest": f"{PLATFORM}, {DATABASE} The tables start empty, and the test runs in its own "

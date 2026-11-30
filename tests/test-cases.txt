@@ -297,11 +297,10 @@ UT-01-01  a new hash is accepted
   Purpose of Test:                 UC-01 F1 createAccount(accountNumHash). REQ-01. Checks that a new
                                    report gets an account stored only by the hash of its account
                                    number, and that hashes stay unique.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_new_hash_is_accepted (with the virtual
                                    environment's Python). 2. setUp connects to lostpet_test and adds
@@ -318,11 +317,10 @@ UT-01-02  a hash already in use is rejected
   Purpose of Test:                 UC-01 F1 createAccount(accountNumHash). REQ-01. Checks that a new
                                    report gets an account stored only by the hash of its account
                                    number, and that hashes stay unique.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_hash_already_in_use_is_rejected (with the virtual
                                    environment's Python). 2. setUp connects to lostpet_test and adds
@@ -339,11 +337,10 @@ UT-01-03  a missing hash is rejected
   Purpose of Test:                 UC-01 F1 createAccount(accountNumHash). REQ-01. Checks that a new
                                    report gets an account stored only by the hash of its account
                                    number, and that hashes stay unique.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_missing_hash_is_rejected (with the virtual
                                    environment's Python). 2. setUp connects to lostpet_test and adds
@@ -359,11 +356,11 @@ UT-01-04  a valid address is accepted
   Test ID:                         UT-01-04
   Purpose of Test:                 UC-01 F2 addEmail(emailAddress, visibility). REQ-01. Checks which
                                    email addresses and visibility choices an account accepts.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: an account with hash hash-901.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup: an
+                                   account with hash hash-901.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_valid_address_is_accepted (with the virtual
                                    environment's Python). 2. setUp connects to lostpet_test and adds
@@ -379,11 +376,11 @@ UT-01-05  an address without an at sign is rejected
   Test ID:                         UT-01-05
   Purpose of Test:                 UC-01 F2 addEmail(emailAddress, visibility). REQ-01. Checks which
                                    email addresses and visibility choices an account accepts.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: an account with hash hash-901.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup: an
+                                   account with hash hash-901.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_an_address_without_an_at_sign_is_rejected (with the
                                    virtual environment's Python). 2. setUp connects to lostpet_test
@@ -399,11 +396,11 @@ UT-01-06  an empty address is rejected
   Test ID:                         UT-01-06
   Purpose of Test:                 UC-01 F2 addEmail(emailAddress, visibility). REQ-01. Checks which
                                    email addresses and visibility choices an account accepts.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: an account with hash hash-901.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup: an
+                                   account with hash hash-901.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_an_empty_address_is_rejected (with the virtual
                                    environment's Python). 2. setUp connects to lostpet_test and adds
@@ -419,11 +416,11 @@ UT-01-07  a missing address is rejected
   Test ID:                         UT-01-07
   Purpose of Test:                 UC-01 F2 addEmail(emailAddress, visibility). REQ-01. Checks which
                                    email addresses and visibility choices an account accepts.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: an account with hash hash-901.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup: an
+                                   account with hash hash-901.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_missing_address_is_rejected (with the virtual
                                    environment's Python). 2. setUp connects to lostpet_test and adds
@@ -439,11 +436,11 @@ UT-01-08  an address of 256 characters is rejected
   Test ID:                         UT-01-08
   Purpose of Test:                 UC-01 F2 addEmail(emailAddress, visibility). REQ-01. Checks which
                                    email addresses and visibility choices an account accepts.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: an account with hash hash-901.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup: an
+                                   account with hash hash-901.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_an_address_of_256_characters_is_rejected (with the
                                    virtual environment's Python). 2. setUp connects to lostpet_test
@@ -460,11 +457,11 @@ UT-01-09  an unknown visibility is rejected
   Test ID:                         UT-01-09
   Purpose of Test:                 UC-01 F2 addEmail(emailAddress, visibility). REQ-01. Checks which
                                    email addresses and visibility choices an account accepts.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: an account with hash hash-901.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup: an
+                                   account with hash hash-901.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_an_unknown_visibility_is_rejected (with the virtual
                                    environment's Python). 2. setUp connects to lostpet_test and adds
@@ -481,12 +478,11 @@ UT-01-10  an email of the account is accepted
   Purpose of Test:                 UC-01 F3 setTwoFactorEmail(contactID). REQ-01. Checks that
                                    verification codes go to exactly one of the account's own email
                                    addresses.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901 with the email
-                                   owner@gsu.edu (email_only).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901 with the email owner@gsu.edu (email_only).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_an_email_of_the_account_is_accepted (with the
                                    virtual environment's Python). 2. setUp connects to lostpet_test
@@ -503,12 +499,11 @@ UT-01-11  a phone contact is rejected
   Purpose of Test:                 UC-01 F3 setTwoFactorEmail(contactID). REQ-01. Checks that
                                    verification codes go to exactly one of the account's own email
                                    addresses.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901 with the email
-                                   owner@gsu.edu (email_only).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901 with the email owner@gsu.edu (email_only).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_phone_contact_is_rejected (with the virtual
                                    environment's Python). 2. setUp connects to lostpet_test and adds
@@ -527,12 +522,11 @@ UT-01-12  a contact that does not exist is rejected
   Purpose of Test:                 UC-01 F3 setTwoFactorEmail(contactID). REQ-01. Checks that
                                    verification codes go to exactly one of the account's own email
                                    addresses.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901 with the email
-                                   owner@gsu.edu (email_only).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901 with the email owner@gsu.edu (email_only).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_contact_that_does_not_exist_is_rejected (with the
                                    virtual environment's Python). 2. setUp connects to lostpet_test
@@ -550,12 +544,11 @@ UT-01-13  a second verification email is rejected
   Purpose of Test:                 UC-01 F3 setTwoFactorEmail(contactID). REQ-01. Checks that
                                    verification codes go to exactly one of the account's own email
                                    addresses.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901 with the email
-                                   owner@gsu.edu (email_only).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901 with the email owner@gsu.edu (email_only).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_second_verification_email_is_rejected (with the
                                    virtual environment's Python). 2. setUp connects to lostpet_test
@@ -574,11 +567,11 @@ UT-01-14  an unused code is stored
   Purpose of Test:                 UC-01 F4 issueAuthCode(codeHash, usedAt). REQ-02. Checks that the
                                    hash of an emailed code is stored, and that a code cannot be used
                                    before it was made.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_an_unused_code_is_stored (with the virtual
                                    environment's Python). 2. setUp connects to lostpet_test and adds
@@ -595,11 +588,11 @@ UT-01-15  a missing code hash is rejected
   Purpose of Test:                 UC-01 F4 issueAuthCode(codeHash, usedAt). REQ-02. Checks that the
                                    hash of an emailed code is stored, and that a code cannot be used
                                    before it was made.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_missing_code_hash_is_rejected (with the virtual
                                    environment's Python). 2. setUp connects to lostpet_test and adds
@@ -616,11 +609,11 @@ UT-01-16  a code used the moment it was made is accepted
   Purpose of Test:                 UC-01 F4 issueAuthCode(codeHash, usedAt). REQ-02. Checks that the
                                    hash of an emailed code is stored, and that a code cannot be used
                                    before it was made.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_code_used_the_moment_it_was_made_is_accepted
                                    (with the virtual environment's Python). 2. setUp connects to
@@ -638,11 +631,11 @@ UT-01-17  a code used before it was made is rejected
   Purpose of Test:                 UC-01 F4 issueAuthCode(codeHash, usedAt). REQ-02. Checks that the
                                    hash of an emailed code is stored, and that a code cannot be used
                                    before it was made.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_code_used_before_it_was_made_is_rejected (with
                                    the virtual environment's Python). 2. setUp connects to
@@ -661,12 +654,12 @@ UT-01-18  a fresh correct code activates the report
                                    that only the account's newest, unused, unexpired code activates
                                    the report and verifies the email. Depends on UT-01-01, UT-01-04,
                                    UT-01-10, UT-01-14 and UT-02-01.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901 with the verification
-                                   email owner@gsu.edu and an unverified lost report.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901 with the verification email owner@gsu.edu and an
+                                   unverified lost report.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_fresh_correct_code_activates_the_report (with the
                                    virtual environment's Python). 2. setUp connects to lostpet_test
@@ -685,12 +678,12 @@ UT-01-19  a code exactly 15 minutes old is accepted
                                    that only the account's newest, unused, unexpired code activates
                                    the report and verifies the email. Depends on UT-01-01, UT-01-04,
                                    UT-01-10, UT-01-14 and UT-02-01.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901 with the verification
-                                   email owner@gsu.edu and an unverified lost report.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901 with the verification email owner@gsu.edu and an
+                                   unverified lost report.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_code_exactly_15_minutes_old_is_accepted (with the
                                    virtual environment's Python). 2. setUp connects to lostpet_test
@@ -709,12 +702,12 @@ UT-01-20  a code 16 minutes old is rejected
                                    that only the account's newest, unused, unexpired code activates
                                    the report and verifies the email. Depends on UT-01-01, UT-01-04,
                                    UT-01-10, UT-01-14 and UT-02-01.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901 with the verification
-                                   email owner@gsu.edu and an unverified lost report.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901 with the verification email owner@gsu.edu and an
+                                   unverified lost report.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_code_16_minutes_old_is_rejected (with the virtual
                                    environment's Python). 2. setUp connects to lostpet_test and adds
@@ -733,12 +726,12 @@ UT-01-21  a wrong code leaves the report unverified
                                    that only the account's newest, unused, unexpired code activates
                                    the report and verifies the email. Depends on UT-01-01, UT-01-04,
                                    UT-01-10, UT-01-14 and UT-02-01.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901 with the verification
-                                   email owner@gsu.edu and an unverified lost report.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901 with the verification email owner@gsu.edu and an
+                                   unverified lost report.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_wrong_code_leaves_the_report_unverified (with the
                                    virtual environment's Python). 2. setUp connects to lostpet_test
@@ -757,12 +750,12 @@ UT-01-22  another accounts code is rejected
                                    that only the account's newest, unused, unexpired code activates
                                    the report and verifies the email. Depends on UT-01-01, UT-01-04,
                                    UT-01-10, UT-01-14 and UT-02-01.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901 with the verification
-                                   email owner@gsu.edu and an unverified lost report.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901 with the verification email owner@gsu.edu and an
+                                   unverified lost report.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_another_accounts_code_is_rejected (with the virtual
                                    environment's Python). 2. setUp connects to lostpet_test and adds
@@ -781,12 +774,12 @@ UT-01-23  a code cannot be used twice
                                    that only the account's newest, unused, unexpired code activates
                                    the report and verifies the email. Depends on UT-01-01, UT-01-04,
                                    UT-01-10, UT-01-14 and UT-02-01.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901 with the verification
-                                   email owner@gsu.edu and an unverified lost report.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901 with the verification email owner@gsu.edu and an
+                                   unverified lost report.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_code_cannot_be_used_twice (with the virtual
                                    environment's Python). 2. setUp connects to lostpet_test and adds
@@ -804,12 +797,12 @@ UT-01-24  five wrong guesses retire the code
                                    that only the account's newest, unused, unexpired code activates
                                    the report and verifies the email. Depends on UT-01-01, UT-01-04,
                                    UT-01-10, UT-01-14 and UT-02-01.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901 with the verification
-                                   email owner@gsu.edu and an unverified lost report.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901 with the verification email owner@gsu.edu and an
+                                   unverified lost report.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_five_wrong_guesses_retire_the_code (with the
                                    virtual environment's Python). 2. setUp connects to lostpet_test
@@ -826,13 +819,12 @@ UT-02-01  a complete report is saved as unverified
   Purpose of Test:                 UC-02 F1 submitLostReport(accountID, postType). REQ-03. Checks
                                    that a complete report is saved as unverified, once per account,
                                    for an existing account and a valid type.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901. The report is
-                                   complete: "Lost dog", dog, Beagle, 33.75, -84.39, yesterday,
-                                   brown, uploads/dog.jpg.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901. The report is complete: "Lost dog", dog,
+                                   Beagle, 33.75, -84.39, yesterday, brown, uploads/dog.jpg.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_complete_report_is_saved_as_unverified (with the
                                    virtual environment's Python). 2. setUp connects to lostpet_test
@@ -849,13 +841,12 @@ UT-02-02  a second report for the same account is rejected
   Purpose of Test:                 UC-02 F1 submitLostReport(accountID, postType). REQ-03. Checks
                                    that a complete report is saved as unverified, once per account,
                                    for an existing account and a valid type.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901. The report is
-                                   complete: "Lost dog", dog, Beagle, 33.75, -84.39, yesterday,
-                                   brown, uploads/dog.jpg.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901. The report is complete: "Lost dog", dog,
+                                   Beagle, 33.75, -84.39, yesterday, brown, uploads/dog.jpg.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_second_report_for_the_same_account_is_rejected
                                    (with the virtual environment's Python). 2. setUp connects to
@@ -872,13 +863,12 @@ UT-02-03  an account that does not exist is rejected
   Purpose of Test:                 UC-02 F1 submitLostReport(accountID, postType). REQ-03. Checks
                                    that a complete report is saved as unverified, once per account,
                                    for an existing account and a valid type.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901. The report is
-                                   complete: "Lost dog", dog, Beagle, 33.75, -84.39, yesterday,
-                                   brown, uploads/dog.jpg.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901. The report is complete: "Lost dog", dog,
+                                   Beagle, 33.75, -84.39, yesterday, brown, uploads/dog.jpg.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_an_account_that_does_not_exist_is_rejected (with
                                    the virtual environment's Python). 2. setUp connects to
@@ -895,13 +885,12 @@ UT-02-04  a report type other than lost or found is rejected
   Purpose of Test:                 UC-02 F1 submitLostReport(accountID, postType). REQ-03. Checks
                                    that a complete report is saved as unverified, once per account,
                                    for an existing account and a valid type.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901. The report is
-                                   complete: "Lost dog", dog, Beagle, 33.75, -84.39, yesterday,
-                                   brown, uploads/dog.jpg.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901. The report is complete: "Lost dog", dog,
+                                   Beagle, 33.75, -84.39, yesterday, brown, uploads/dog.jpg.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_report_type_other_than_lost_or_found_is_rejected
                                    (with the virtual environment's Python). 2. setUp connects to
@@ -918,13 +907,12 @@ UT-02-05  a missing report type is rejected
   Purpose of Test:                 UC-02 F1 submitLostReport(accountID, postType). REQ-03. Checks
                                    that a complete report is saved as unverified, once per account,
                                    for an existing account and a valid type.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901. The report is
-                                   complete: "Lost dog", dog, Beagle, 33.75, -84.39, yesterday,
-                                   brown, uploads/dog.jpg.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901. The report is complete: "Lost dog", dog,
+                                   Beagle, 33.75, -84.39, yesterday, brown, uploads/dog.jpg.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_missing_report_type_is_rejected (with the virtual
                                    environment's Python). 2. setUp connects to lostpet_test and adds
@@ -941,13 +929,12 @@ UT-02-06  a report without a photo is rejected
   Purpose of Test:                 UC-02 F1 submitLostReport(accountID, postType). REQ-03. Checks
                                    that a complete report is saved as unverified, once per account,
                                    for an existing account and a valid type.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: account hash-901. The report is
-                                   complete: "Lost dog", dog, Beagle, 33.75, -84.39, yesterday,
-                                   brown, uploads/dog.jpg.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   account hash-901. The report is complete: "Lost dog", dog,
+                                   Beagle, 33.75, -84.39, yesterday, brown, uploads/dog.jpg.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_report_without_a_photo_is_rejected (with the
                                    virtual environment's Python). 2. setUp connects to lostpet_test
@@ -964,7 +951,7 @@ UT-02-07  a title species and breed are accepted
   Purpose of Test:                 UC-02 F2 setPetInfo(title, species, breed). REQ-03, REQ-04.
                                    Checks the title (1 to 100 characters), the required species and
                                    the optional breed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_title_species_and_breed_are_accepted (with the
                                    virtual environment's Python). 2. setUp makes the objects the
@@ -981,7 +968,7 @@ UT-02-08  a title of 100 characters is accepted
   Purpose of Test:                 UC-02 F2 setPetInfo(title, species, breed). REQ-03, REQ-04.
                                    Checks the title (1 to 100 characters), the required species and
                                    the optional breed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_title_of_100_characters_is_accepted (with the
                                    virtual environment's Python). 2. setUp makes the objects the
@@ -998,7 +985,7 @@ UT-02-09  a missing breed is accepted
   Purpose of Test:                 UC-02 F2 setPetInfo(title, species, breed). REQ-03, REQ-04.
                                    Checks the title (1 to 100 characters), the required species and
                                    the optional breed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_missing_breed_is_accepted (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1014,7 +1001,7 @@ UT-02-10  an empty title is rejected
   Purpose of Test:                 UC-02 F2 setPetInfo(title, species, breed). REQ-03, REQ-04.
                                    Checks the title (1 to 100 characters), the required species and
                                    the optional breed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_an_empty_title_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1030,7 +1017,7 @@ UT-02-11  a title of 101 characters is rejected
   Purpose of Test:                 UC-02 F2 setPetInfo(title, species, breed). REQ-03, REQ-04.
                                    Checks the title (1 to 100 characters), the required species and
                                    the optional breed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_title_of_101_characters_is_rejected (with the
                                    virtual environment's Python). 2. setUp makes the objects the
@@ -1047,7 +1034,7 @@ UT-02-12  a missing title is rejected
   Purpose of Test:                 UC-02 F2 setPetInfo(title, species, breed). REQ-03, REQ-04.
                                    Checks the title (1 to 100 characters), the required species and
                                    the optional breed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_missing_title_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1063,7 +1050,7 @@ UT-02-13  a blank species is rejected
   Purpose of Test:                 UC-02 F2 setPetInfo(title, species, breed). REQ-03, REQ-04.
                                    Checks the title (1 to 100 characters), the required species and
                                    the optional breed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_blank_species_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1079,7 +1066,7 @@ UT-02-14  a missing species is rejected
   Purpose of Test:                 UC-02 F2 setPetInfo(title, species, breed). REQ-03, REQ-04.
                                    Checks the title (1 to 100 characters), the required species and
                                    the optional breed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_missing_species_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1095,7 +1082,7 @@ UT-02-15  a plural species is stored singular
   Purpose of Test:                 UC-02 F2 setPetInfo(title, species, breed). REQ-03, REQ-04.
                                    Checks the title (1 to 100 characters), the required species and
                                    the optional breed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_plural_species_is_stored_singular (with the
                                    virtual environment's Python). 2. setUp makes the objects the
@@ -1112,7 +1099,7 @@ UT-02-16  a normal location is accepted
   Purpose of Test:                 UC-02 F3 setLocation(latitude, longitude). REQ-03. Checks that
                                    latitude is from -90 to 90 and longitude from -180 to 180, both
                                    required.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_normal_location_is_accepted (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1128,7 +1115,7 @@ UT-02-17  the lowest corner is accepted
   Purpose of Test:                 UC-02 F3 setLocation(latitude, longitude). REQ-03. Checks that
                                    latitude is from -90 to 90 and longitude from -180 to 180, both
                                    required.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_the_lowest_corner_is_accepted (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1144,7 +1131,7 @@ UT-02-18  the highest corner is accepted
   Purpose of Test:                 UC-02 F3 setLocation(latitude, longitude). REQ-03. Checks that
                                    latitude is from -90 to 90 and longitude from -180 to 180, both
                                    required.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_the_highest_corner_is_accepted (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1160,7 +1147,7 @@ UT-02-19  a latitude below minus 90 is rejected
   Purpose of Test:                 UC-02 F3 setLocation(latitude, longitude). REQ-03. Checks that
                                    latitude is from -90 to 90 and longitude from -180 to 180, both
                                    required.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_latitude_below_minus_90_is_rejected (with the
                                    virtual environment's Python). 2. setUp makes the objects the
@@ -1177,7 +1164,7 @@ UT-02-20  a latitude above 90 is rejected
   Purpose of Test:                 UC-02 F3 setLocation(latitude, longitude). REQ-03. Checks that
                                    latitude is from -90 to 90 and longitude from -180 to 180, both
                                    required.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_latitude_above_90_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1193,7 +1180,7 @@ UT-02-21  a missing latitude is rejected
   Purpose of Test:                 UC-02 F3 setLocation(latitude, longitude). REQ-03. Checks that
                                    latitude is from -90 to 90 and longitude from -180 to 180, both
                                    required.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_missing_latitude_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1209,7 +1196,7 @@ UT-02-22  a longitude below minus 180 is rejected
   Purpose of Test:                 UC-02 F3 setLocation(latitude, longitude). REQ-03. Checks that
                                    latitude is from -90 to 90 and longitude from -180 to 180, both
                                    required.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_longitude_below_minus_180_is_rejected (with the
                                    virtual environment's Python). 2. setUp makes the objects the
@@ -1226,7 +1213,7 @@ UT-02-23  a longitude above 180 is rejected
   Purpose of Test:                 UC-02 F3 setLocation(latitude, longitude). REQ-03. Checks that
                                    latitude is from -90 to 90 and longitude from -180 to 180, both
                                    required.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_longitude_above_180_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1242,7 +1229,7 @@ UT-02-24  a missing longitude is rejected
   Purpose of Test:                 UC-02 F3 setLocation(latitude, longitude). REQ-03. Checks that
                                    latitude is from -90 to 90 and longitude from -180 to 180, both
                                    required.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_missing_longitude_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1258,7 +1245,7 @@ UT-02-25  a weight and sex are accepted
   Purpose of Test:                 UC-02 F4 setPetDetails(weight in pounds, sex). REQ-03. Checks the
                                    optional weight (over 0, up to 3000 pounds) and sex (male, female
                                    or unknown).
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_weight_and_sex_are_accepted (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1274,7 +1261,7 @@ UT-02-26  a tiny weight and unknown sex are accepted
   Purpose of Test:                 UC-02 F4 setPetDetails(weight in pounds, sex). REQ-03. Checks the
                                    optional weight (over 0, up to 3000 pounds) and sex (male, female
                                    or unknown).
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_tiny_weight_and_unknown_sex_are_accepted (with
                                    the virtual environment's Python). 2. setUp makes the objects the
@@ -1291,7 +1278,7 @@ UT-02-27  no weight and no sex are accepted
   Purpose of Test:                 UC-02 F4 setPetDetails(weight in pounds, sex). REQ-03. Checks the
                                    optional weight (over 0, up to 3000 pounds) and sex (male, female
                                    or unknown).
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_no_weight_and_no_sex_are_accepted (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1307,7 +1294,7 @@ UT-02-28  a weight of 0 is rejected
   Purpose of Test:                 UC-02 F4 setPetDetails(weight in pounds, sex). REQ-03. Checks the
                                    optional weight (over 0, up to 3000 pounds) and sex (male, female
                                    or unknown).
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_weight_of_0_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1323,7 +1310,7 @@ UT-02-29  a negative weight is rejected
   Purpose of Test:                 UC-02 F4 setPetDetails(weight in pounds, sex). REQ-03. Checks the
                                    optional weight (over 0, up to 3000 pounds) and sex (male, female
                                    or unknown).
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_negative_weight_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1339,7 +1326,7 @@ UT-02-30  a weight over 3000 pounds is rejected
   Purpose of Test:                 UC-02 F4 setPetDetails(weight in pounds, sex). REQ-03. Checks the
                                    optional weight (over 0, up to 3000 pounds) and sex (male, female
                                    or unknown).
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_weight_over_3000_pounds_is_rejected (with the
                                    virtual environment's Python). 2. setUp makes the objects the
@@ -1356,7 +1343,7 @@ UT-02-31  a sex other than male female or unknown is rejected
   Purpose of Test:                 UC-02 F4 setPetDetails(weight in pounds, sex). REQ-03. Checks the
                                    optional weight (over 0, up to 3000 pounds) and sex (male, female
                                    or unknown).
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_sex_other_than_male_female_or_unknown_is_rejected
                                    (with the virtual environment's Python). 2. setUp makes the
@@ -1372,7 +1359,7 @@ UT-02-32  yesterday is accepted
   Test ID:                         UT-02-32
   Purpose of Test:                 UC-02 F5 setLastSeenTime(lostAt). REQ-03. Checks that the
                                    last-seen time is required and not in the future.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_yesterday_is_accepted (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1387,7 +1374,7 @@ UT-02-33  tomorrow is rejected
   Test ID:                         UT-02-33
   Purpose of Test:                 UC-02 F5 setLastSeenTime(lostAt). REQ-03. Checks that the
                                    last-seen time is required and not in the future.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_tomorrow_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1402,7 +1389,7 @@ UT-02-34  a missing time is rejected
   Test ID:                         UT-02-34
   Purpose of Test:                 UC-02 F5 setLastSeenTime(lostAt). REQ-03. Checks that the
                                    last-seen time is required and not in the future.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_missing_time_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1417,7 +1404,7 @@ UT-02-35  a color is accepted
   Test ID:                         UT-02-35
   Purpose of Test:                 UC-02 F6 addColor(color), addMarking(marking). REQ-03. Checks
                                    colors (1 to 30 characters, no repeats) and markings (not blank).
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_color_is_accepted (with the virtual environment's
                                    Python). 2. setUp makes the objects the test needs. 3. The test
@@ -1432,7 +1419,7 @@ UT-02-36  the same color twice is rejected
   Test ID:                         UT-02-36
   Purpose of Test:                 UC-02 F6 addColor(color), addMarking(marking). REQ-03. Checks
                                    colors (1 to 30 characters, no repeats) and markings (not blank).
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_the_same_color_twice_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1447,7 +1434,7 @@ UT-02-37  an empty color is rejected
   Test ID:                         UT-02-37
   Purpose of Test:                 UC-02 F6 addColor(color), addMarking(marking). REQ-03. Checks
                                    colors (1 to 30 characters, no repeats) and markings (not blank).
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_an_empty_color_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1462,7 +1449,7 @@ UT-02-38  a color of 31 characters is rejected
   Test ID:                         UT-02-38
   Purpose of Test:                 UC-02 F6 addColor(color), addMarking(marking). REQ-03. Checks
                                    colors (1 to 30 characters, no repeats) and markings (not blank).
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_color_of_31_characters_is_rejected (with the
                                    virtual environment's Python). 2. setUp makes the objects the
@@ -1478,7 +1465,7 @@ UT-02-39  a marking is accepted
   Test ID:                         UT-02-39
   Purpose of Test:                 UC-02 F6 addColor(color), addMarking(marking). REQ-03. Checks
                                    colors (1 to 30 characters, no repeats) and markings (not blank).
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_marking_is_accepted (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1493,7 +1480,7 @@ UT-02-40  a blank marking is rejected
   Test ID:                         UT-02-40
   Purpose of Test:                 UC-02 F6 addColor(color), addMarking(marking). REQ-03. Checks
                                    colors (1 to 30 characters, no repeats) and markings (not blank).
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_blank_marking_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1508,7 +1495,7 @@ UT-02-41  a jpg path is accepted
   Test ID:                         UT-02-41
   Purpose of Test:                 UC-02 F7 uploadPhoto(filePath). REQ-03. Checks that photo paths
                                    end in .jpg, .jpeg, .png or .webp and are at most 500 characters.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_jpg_path_is_accepted (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1523,7 +1510,7 @@ UT-02-42  an exe path is rejected
   Test ID:                         UT-02-42
   Purpose of Test:                 UC-02 F7 uploadPhoto(filePath). REQ-03. Checks that photo paths
                                    end in .jpg, .jpeg, .png or .webp and are at most 500 characters.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_an_exe_path_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1538,7 +1525,7 @@ UT-02-43  a heic path is rejected
   Test ID:                         UT-02-43
   Purpose of Test:                 UC-02 F7 uploadPhoto(filePath). REQ-03. Checks that photo paths
                                    end in .jpg, .jpeg, .png or .webp and are at most 500 characters.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_heic_path_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1553,7 +1540,7 @@ UT-02-44  a missing path is rejected
   Test ID:                         UT-02-44
   Purpose of Test:                 UC-02 F7 uploadPhoto(filePath). REQ-03. Checks that photo paths
                                    end in .jpg, .jpeg, .png or .webp and are at most 500 characters.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_missing_path_is_rejected (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -1568,7 +1555,7 @@ UT-02-45  a path of 501 characters is rejected
   Test ID:                         UT-02-45
   Purpose of Test:                 UC-02 F7 uploadPhoto(filePath). REQ-03. Checks that photo paths
                                    end in .jpg, .jpeg, .png or .webp and are at most 500 characters.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database.
+  Test Environment:                Windows 10, Python 3.14. No database.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_path_of_501_characters_is_rejected (with the
                                    virtual environment's Python). 2. setUp makes the objects the
@@ -1585,13 +1572,12 @@ IT-01  a report is saved unverified and its code emailed
   Purpose of Test:                 UC-01, UC-02 through the website. REQ-01, REQ-02, REQ-03. Checks
                                    reporting a pet and signing in with the emailed code, as a
                                    browser does it.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables. Emails are kept by the
-                                   test instead of being sent.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables. Emails are kept by the test instead of being sent.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_report_is_saved_unverified_and_its_code_emailed
                                    (with the virtual environment's Python). 2. setUp empties the
@@ -1609,13 +1595,12 @@ IT-02  the emailed code signs in and makes the report public
   Purpose of Test:                 UC-01, UC-02 through the website. REQ-01, REQ-02, REQ-03. Checks
                                    reporting a pet and signing in with the emailed code, as a
                                    browser does it.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables. Emails are kept by the
-                                   test instead of being sent.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables. Emails are kept by the test instead of being sent.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k
                                    test_the_emailed_code_signs_in_and_makes_the_report_public (with
@@ -1633,13 +1618,12 @@ IT-03  a wrong code does not sign in
   Purpose of Test:                 UC-01, UC-02 through the website. REQ-01, REQ-02, REQ-03. Checks
                                    reporting a pet and signing in with the emailed code, as a
                                    browser does it.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables. Emails are kept by the
-                                   test instead of being sent.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables. Emails are kept by the test instead of being sent.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_wrong_code_does_not_sign_in (with the virtual
                                    environment's Python). 2. setUp empties the tables and makes the
@@ -1656,13 +1640,12 @@ IT-04  a second code within a minute is not sent
   Purpose of Test:                 UC-01, UC-02 through the website. REQ-01, REQ-02, REQ-03. Checks
                                    reporting a pet and signing in with the emailed code, as a
                                    browser does it.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables. Emails are kept by the
-                                   test instead of being sent.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables. Emails are kept by the test instead of being sent.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_second_code_within_a_minute_is_not_sent (with the
                                    virtual environment's Python). 2. setUp empties the tables and
@@ -1679,13 +1662,12 @@ IT-05  a report type other than lost or found is refused
   Purpose of Test:                 UC-01, UC-02 through the website. REQ-01, REQ-02, REQ-03. Checks
                                    reporting a pet and signing in with the emailed code, as a
                                    browser does it.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables. Emails are kept by the
-                                   test instead of being sent.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables. Emails are kept by the test instead of being sent.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_report_type_other_than_lost_or_found_is_refused
                                    (with the virtual environment's Python). 2. setUp empties the
@@ -1702,13 +1684,12 @@ IT-06  a report without colors is refused
   Purpose of Test:                 UC-01, UC-02 through the website. REQ-01, REQ-02, REQ-03. Checks
                                    reporting a pet and signing in with the emailed code, as a
                                    browser does it.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables. Emails are kept by the
-                                   test instead of being sent.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables. Emails are kept by the test instead of being sent.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_report_without_colors_is_refused (with the
                                    virtual environment's Python). 2. setUp empties the tables and
@@ -1725,13 +1706,12 @@ IT-07  a title with emoji is accepted
   Purpose of Test:                 UC-01, UC-02 through the website. REQ-01, REQ-02, REQ-03. Checks
                                    reporting a pet and signing in with the emailed code, as a
                                    browser does it.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables. Emails are kept by the
-                                   test instead of being sent.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables. Emails are kept by the test instead of being sent.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_title_with_emoji_is_accepted (with the virtual
                                    environment's Python). 2. setUp empties the tables and makes the
@@ -1749,13 +1729,12 @@ IT-08  a title with a script is stored as plain text
   Purpose of Test:                 UC-01, UC-02 through the website. REQ-01, REQ-02, REQ-03. Checks
                                    reporting a pet and signing in with the emailed code, as a
                                    browser does it.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables. Emails are kept by the
-                                   test instead of being sent.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables. Emails are kept by the test instead of being sent.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_title_with_a_script_is_stored_as_plain_text (with
                                    the virtual environment's Python). 2. setUp empties the tables
@@ -1772,13 +1751,12 @@ IT-09  an unknown location is refused
   Purpose of Test:                 UC-01, UC-02 through the website. REQ-01, REQ-02, REQ-03. Checks
                                    reporting a pet and signing in with the emailed code, as a
                                    browser does it.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables. Emails are kept by the
-                                   test instead of being sent.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables. Emails are kept by the test instead of being sent.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_an_unknown_location_is_refused (with the virtual
                                    environment's Python). 2. setUp empties the tables and makes the
@@ -1795,12 +1773,12 @@ IT-10  a text file named jpg is refused
   Purpose of Test:                 UC-02 F7 uploadPhoto through the website. REQ-03, privacy and
                                    security. Checks that only whole photos of a sensible size are
                                    accepted, and that they are saved without their metadata.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_text_file_named_jpg_is_refused (with the virtual
                                    environment's Python). 2. setUp empties the tables and makes the
@@ -1817,12 +1795,12 @@ IT-11  a cut off jpeg is refused
   Purpose of Test:                 UC-02 F7 uploadPhoto through the website. REQ-03, privacy and
                                    security. Checks that only whole photos of a sensible size are
                                    accepted, and that they are saved without their metadata.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_cut_off_jpeg_is_refused (with the virtual
                                    environment's Python). 2. setUp empties the tables and makes the
@@ -1839,12 +1817,12 @@ IT-12  a gif named png is refused
   Purpose of Test:                 UC-02 F7 uploadPhoto through the website. REQ-03, privacy and
                                    security. Checks that only whole photos of a sensible size are
                                    accepted, and that they are saved without their metadata.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_gif_named_png_is_refused (with the virtual
                                    environment's Python). 2. setUp empties the tables and makes the
@@ -1861,12 +1839,12 @@ IT-13  a photo under 64 pixels is refused
   Purpose of Test:                 UC-02 F7 uploadPhoto through the website. REQ-03, privacy and
                                    security. Checks that only whole photos of a sensible size are
                                    accepted, and that they are saved without their metadata.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_photo_under_64_pixels_is_refused (with the
                                    virtual environment's Python). 2. setUp empties the tables and
@@ -1883,12 +1861,12 @@ IT-14  a photo over 50 megapixels is refused
   Purpose of Test:                 UC-02 F7 uploadPhoto through the website. REQ-03, privacy and
                                    security. Checks that only whole photos of a sensible size are
                                    accepted, and that they are saved without their metadata.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_photo_over_50_megapixels_is_refused (with the
                                    virtual environment's Python). 2. setUp empties the tables and
@@ -1905,12 +1883,12 @@ IT-15  six photos are refused
   Purpose of Test:                 UC-02 F7 uploadPhoto through the website. REQ-03, privacy and
                                    security. Checks that only whole photos of a sensible size are
                                    accepted, and that they are saved without their metadata.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_six_photos_are_refused (with the virtual
                                    environment's Python). 2. setUp empties the tables and makes the
@@ -1927,12 +1905,12 @@ IT-16  gps and camera data are removed and the photo turned upright
   Purpose of Test:                 UC-02 F7 uploadPhoto through the website. REQ-03, privacy and
                                    security. Checks that only whole photos of a sensible size are
                                    accepted, and that they are saved without their metadata.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k
                                    test_gps_and_camera_data_are_removed_and_the_photo_turned_upright
@@ -1951,12 +1929,12 @@ IT-17  a png named jpg is saved as png
   Purpose of Test:                 UC-02 F7 uploadPhoto through the website. REQ-03, privacy and
                                    security. Checks that only whole photos of a sensible size are
                                    accepted, and that they are saved without their metadata.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_png_named_jpg_is_saved_as_png (with the virtual
                                    environment's Python). 2. setUp empties the tables and makes the
@@ -1972,14 +1950,14 @@ IT-18  signed out results are sorted by last seen without ratings
   Test ID:                         IT-18
   Purpose of Test:                 UC-04 Search Lost and Found Pet Reports. REQ-06, privacy. Checks
                                    searching, sorting, paging and which locations others can see.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost beagle at Towson, MD
-                                   (owner@example.com) and a verified found dog, colored silver, at
-                                   ZIP 21204 (finder@example.com).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost beagle at Towson, MD (owner@example.com) and a
+                                   verified found dog, colored silver, at ZIP 21204
+                                   (finder@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k
                                    test_signed_out_results_are_sorted_by_last_seen_without_ratings
@@ -1996,14 +1974,14 @@ IT-19  sorting by distance needs a location
   Test ID:                         IT-19
   Purpose of Test:                 UC-04 Search Lost and Found Pet Reports. REQ-06, privacy. Checks
                                    searching, sorting, paging and which locations others can see.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost beagle at Towson, MD
-                                   (owner@example.com) and a verified found dog, colored silver, at
-                                   ZIP 21204 (finder@example.com).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost beagle at Towson, MD (owner@example.com) and a
+                                   verified found dog, colored silver, at ZIP 21204
+                                   (finder@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_sorting_by_distance_needs_a_location (with the
                                    virtual environment's Python). 2. setUp empties the tables and
@@ -2019,14 +1997,14 @@ IT-20  searching grey finds silver and gray pets
   Test ID:                         IT-20
   Purpose of Test:                 UC-04 Search Lost and Found Pet Reports. REQ-06, privacy. Checks
                                    searching, sorting, paging and which locations others can see.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost beagle at Towson, MD
-                                   (owner@example.com) and a verified found dog, colored silver, at
-                                   ZIP 21204 (finder@example.com).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost beagle at Towson, MD (owner@example.com) and a
+                                   verified found dog, colored silver, at ZIP 21204
+                                   (finder@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_searching_grey_finds_silver_and_gray_pets (with the
                                    virtual environment's Python). 2. setUp empties the tables and
@@ -2042,14 +2020,14 @@ IT-21  your own report is left out when signed in
   Test ID:                         IT-21
   Purpose of Test:                 UC-04 Search Lost and Found Pet Reports. REQ-06, privacy. Checks
                                    searching, sorting, paging and which locations others can see.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost beagle at Towson, MD
-                                   (owner@example.com) and a verified found dog, colored silver, at
-                                   ZIP 21204 (finder@example.com).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost beagle at Towson, MD (owner@example.com) and a
+                                   verified found dog, colored silver, at ZIP 21204
+                                   (finder@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_your_own_report_is_left_out_when_signed_in (with
                                    the virtual environment's Python). 2. setUp empties the tables
@@ -2065,14 +2043,14 @@ IT-22  others see rounded locations and you see your exact one
   Test ID:                         IT-22
   Purpose of Test:                 UC-04 Search Lost and Found Pet Reports. REQ-06, privacy. Checks
                                    searching, sorting, paging and which locations others can see.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost beagle at Towson, MD
-                                   (owner@example.com) and a verified found dog, colored silver, at
-                                   ZIP 21204 (finder@example.com).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost beagle at Towson, MD (owner@example.com) and a
+                                   verified found dog, colored silver, at ZIP 21204
+                                   (finder@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k
                                    test_others_see_rounded_locations_and_you_see_your_exact_one
@@ -2090,14 +2068,14 @@ IT-23  results come a page at a time
   Test ID:                         IT-23
   Purpose of Test:                 UC-04 Search Lost and Found Pet Reports. REQ-06, privacy. Checks
                                    searching, sorting, paging and which locations others can see.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost beagle at Towson, MD
-                                   (owner@example.com) and a verified found dog, colored silver, at
-                                   ZIP 21204 (finder@example.com).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost beagle at Towson, MD (owner@example.com) and a
+                                   verified found dog, colored silver, at ZIP 21204
+                                   (finder@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_results_come_a_page_at_a_time (with the virtual
                                    environment's Python). 2. setUp empties the tables and makes the
@@ -2113,14 +2091,14 @@ IT-24  a start date after the end date is refused
   Test ID:                         IT-24
   Purpose of Test:                 UC-04 Search Lost and Found Pet Reports. REQ-06, privacy. Checks
                                    searching, sorting, paging and which locations others can see.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost beagle at Towson, MD
-                                   (owner@example.com) and a verified found dog, colored silver, at
-                                   ZIP 21204 (finder@example.com).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost beagle at Towson, MD (owner@example.com) and a
+                                   verified found dog, colored silver, at ZIP 21204
+                                   (finder@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_start_date_after_the_end_date_is_refused (with
                                    the virtual environment's Python). 2. setUp empties the tables
@@ -2137,15 +2115,14 @@ IT-25  both posters are emailed about a new match
   Purpose of Test:                 UC-05, UC-06, UC-07 through the website. REQ-07, REQ-08, REQ-09.
                                    Checks that a matching pair is saved, both posters are emailed,
                                    and confirming and rejecting work.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost beagle at Towson, MD
-                                   (owner@example.com, public phone 410-555-0101) and a verified
-                                   found beagle at ZIP 21204 with the same details
-                                   (finder@example.com).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost beagle at Towson, MD (owner@example.com, public
+                                   phone 410-555-0101) and a verified found beagle at ZIP 21204 with
+                                   the same details (finder@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_both_posters_are_emailed_about_a_new_match (with
                                    the virtual environment's Python). 2. setUp empties the tables
@@ -2162,15 +2139,14 @@ IT-26  the reasons are plus or minus lines without values
   Purpose of Test:                 UC-05, UC-06, UC-07 through the website. REQ-07, REQ-08, REQ-09.
                                    Checks that a matching pair is saved, both posters are emailed,
                                    and confirming and rejecting work.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost beagle at Towson, MD
-                                   (owner@example.com, public phone 410-555-0101) and a verified
-                                   found beagle at ZIP 21204 with the same details
-                                   (finder@example.com).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost beagle at Towson, MD (owner@example.com, public
+                                   phone 410-555-0101) and a verified found beagle at ZIP 21204 with
+                                   the same details (finder@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_the_reasons_are_plus_or_minus_lines_without_values
                                    (with the virtual environment's Python). 2. setUp empties the
@@ -2188,15 +2164,14 @@ IT-27  match emails show phone numbers the american way
   Purpose of Test:                 UC-05, UC-06, UC-07 through the website. REQ-07, REQ-08, REQ-09.
                                    Checks that a matching pair is saved, both posters are emailed,
                                    and confirming and rejecting work.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost beagle at Towson, MD
-                                   (owner@example.com, public phone 410-555-0101) and a verified
-                                   found beagle at ZIP 21204 with the same details
-                                   (finder@example.com).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost beagle at Towson, MD (owner@example.com, public
+                                   phone 410-555-0101) and a verified found beagle at ZIP 21204 with
+                                   the same details (finder@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_match_emails_show_phone_numbers_the_american_way
                                    (with the virtual environment's Python). 2. setUp empties the
@@ -2213,15 +2188,14 @@ IT-28  confirming emails the other poster your contacts
   Purpose of Test:                 UC-05, UC-06, UC-07 through the website. REQ-07, REQ-08, REQ-09.
                                    Checks that a matching pair is saved, both posters are emailed,
                                    and confirming and rejecting work.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost beagle at Towson, MD
-                                   (owner@example.com, public phone 410-555-0101) and a verified
-                                   found beagle at ZIP 21204 with the same details
-                                   (finder@example.com).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost beagle at Towson, MD (owner@example.com, public
+                                   phone 410-555-0101) and a verified found beagle at ZIP 21204 with
+                                   the same details (finder@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_confirming_emails_the_other_poster_your_contacts
                                    (with the virtual environment's Python). 2. setUp empties the
@@ -2239,15 +2213,14 @@ IT-29  a rejected match stays hidden after an edit
   Purpose of Test:                 UC-05, UC-06, UC-07 through the website. REQ-07, REQ-08, REQ-09.
                                    Checks that a matching pair is saved, both posters are emailed,
                                    and confirming and rejecting work.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost beagle at Towson, MD
-                                   (owner@example.com, public phone 410-555-0101) and a verified
-                                   found beagle at ZIP 21204 with the same details
-                                   (finder@example.com).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost beagle at Towson, MD (owner@example.com, public
+                                   phone 410-555-0101) and a verified found beagle at ZIP 21204 with
+                                   the same details (finder@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_rejected_match_stays_hidden_after_an_edit (with
                                    the virtual environment's Python). 2. setUp empties the tables
@@ -2265,15 +2238,14 @@ IT-30  the browse rating equals the saved match score
   Purpose of Test:                 UC-05, UC-06, UC-07 through the website. REQ-07, REQ-08, REQ-09.
                                    Checks that a matching pair is saved, both posters are emailed,
                                    and confirming and rejecting work.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost beagle at Towson, MD
-                                   (owner@example.com, public phone 410-555-0101) and a verified
-                                   found beagle at ZIP 21204 with the same details
-                                   (finder@example.com).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost beagle at Towson, MD (owner@example.com, public
+                                   phone 410-555-0101) and a verified found beagle at ZIP 21204 with
+                                   the same details (finder@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_the_browse_rating_equals_the_saved_match_score
                                    (with the virtual environment's Python). 2. setUp empties the
@@ -2289,13 +2261,12 @@ IT-31  an edit saves the new details
   Test ID:                         IT-31
   Purpose of Test:                 UC-08 Edit, Close or Delete a Report. REQ-10. Checks that posters
                                    can change, close and delete their own report.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost beagle at Towson, MD
-                                   (owner@example.com).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost beagle at Towson, MD (owner@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_an_edit_saves_the_new_details (with the virtual
                                    environment's Python). 2. setUp empties the tables and makes the
@@ -2312,13 +2283,12 @@ IT-32  an edit with a future date is refused
   Test ID:                         IT-32
   Purpose of Test:                 UC-08 Edit, Close or Delete a Report. REQ-10. Checks that posters
                                    can change, close and delete their own report.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost beagle at Towson, MD
-                                   (owner@example.com).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost beagle at Towson, MD (owner@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_an_edit_with_a_future_date_is_refused (with the
                                    virtual environment's Python). 2. setUp empties the tables and
@@ -2334,13 +2304,12 @@ IT-33  a closed report leaves browse
   Test ID:                         IT-33
   Purpose of Test:                 UC-08 Edit, Close or Delete a Report. REQ-10. Checks that posters
                                    can change, close and delete their own report.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost beagle at Towson, MD
-                                   (owner@example.com).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost beagle at Towson, MD (owner@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_closed_report_leaves_browse (with the virtual
                                    environment's Python). 2. setUp empties the tables and makes the
@@ -2356,13 +2325,12 @@ IT-34  deleting removes the account and its photos
   Test ID:                         IT-34
   Purpose of Test:                 UC-08 Edit, Close or Delete a Report. REQ-10. Checks that posters
                                    can change, close and delete their own report.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost beagle at Towson, MD
-                                   (owner@example.com).
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost beagle at Towson, MD (owner@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_deleting_removes_the_account_and_its_photos (with
                                    the virtual environment's Python). 2. setUp empties the tables
@@ -2379,14 +2347,13 @@ IT-35  an administrator sees every report
   Purpose of Test:                 Moderation (UC-10 in the documentation changes). REQ-12. Checks
                                    that administrators can see, hide and delete reports, that
                                    posters cannot, and that actions are logged.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost report
-                                   (owner@example.com), an unverified found report
-                                   (finder@example.com) and a signed-in administrator
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost report (owner@example.com), an unverified found
+                                   report (finder@example.com) and a signed-in administrator
                                    (admin@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_an_administrator_sees_every_report (with the
@@ -2404,14 +2371,13 @@ IT-36  a poster is refused the admin page
   Purpose of Test:                 Moderation (UC-10 in the documentation changes). REQ-12. Checks
                                    that administrators can see, hide and delete reports, that
                                    posters cannot, and that actions are logged.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost report
-                                   (owner@example.com), an unverified found report
-                                   (finder@example.com) and a signed-in administrator
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost report (owner@example.com), an unverified found
+                                   report (finder@example.com) and a signed-in administrator
                                    (admin@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_poster_is_refused_the_admin_page (with the
@@ -2429,14 +2395,13 @@ IT-37  hiding takes a report out of browse and is logged
   Purpose of Test:                 Moderation (UC-10 in the documentation changes). REQ-12. Checks
                                    that administrators can see, hide and delete reports, that
                                    posters cannot, and that actions are logged.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost report
-                                   (owner@example.com), an unverified found report
-                                   (finder@example.com) and a signed-in administrator
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost report (owner@example.com), an unverified found
+                                   report (finder@example.com) and a signed-in administrator
                                    (admin@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_hiding_takes_a_report_out_of_browse_and_is_logged
@@ -2455,14 +2420,13 @@ IT-38  deleting removes the account and is logged
   Purpose of Test:                 Moderation (UC-10 in the documentation changes). REQ-12. Checks
                                    that administrators can see, hide and delete reports, that
                                    posters cannot, and that actions are logged.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost report
-                                   (owner@example.com), an unverified found report
-                                   (finder@example.com) and a signed-in administrator
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost report (owner@example.com), an unverified found
+                                   report (finder@example.com) and a signed-in administrator
                                    (admin@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_deleting_removes_the_account_and_is_logged (with
@@ -2481,14 +2445,13 @@ IT-39  a removed administrator can no longer moderate but the log stays
   Purpose of Test:                 Moderation (UC-10 in the documentation changes). REQ-12. Checks
                                    that administrators can see, hide and delete reports, that
                                    posters cannot, and that actions are logged.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: A verified lost report
-                                   (owner@example.com), an unverified found report
-                                   (finder@example.com) and a signed-in administrator
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: A
+                                   verified lost report (owner@example.com), an unverified found
+                                   report (finder@example.com) and a signed-in administrator
                                    (admin@example.com).
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_removed_administrator_can_no_longer_moderate_but_
@@ -2510,12 +2473,12 @@ IT-40  pages send security headers
   Purpose of Test:                 Security of every page. Privacy and security notes in the README.
                                    Checks the headers that limit what browsers will do with the
                                    site.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_pages_send_security_headers (with the virtual
                                    environment's Python). 2. setUp empties the tables and makes the
@@ -2533,12 +2496,12 @@ IT-41  the automatic api pages are off
   Purpose of Test:                 Security of every page. Privacy and security notes in the README.
                                    Checks the headers that limit what browsers will do with the
                                    site.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: Empty tables.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: Empty
+                                   tables.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_the_automatic_api_pages_are_off (with the virtual
                                    environment's Python). 2. setUp empties the tables and makes the
@@ -2554,9 +2517,8 @@ IT-42  test addresses are never really emailed
   Test ID:                         IT-42
   Purpose of Test:                 UC-01 and UC-07 email sending. REQ-01, REQ-09. Checks that email
                                    fails safely and that test addresses never receive real mail.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database. Setup:
-                                   No database. The mail settings are changed for each test and put
-                                   back after.
+  Test Environment:                Windows 10, Python 3.14. No database. Setup: No database. The
+                                   mail settings are changed for each test and put back after.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_test_addresses_are_never_really_emailed (with the
                                    virtual environment's Python). 2. setUp makes the objects the
@@ -2573,9 +2535,8 @@ IT-43  an email with emoji prints on a plain console
   Test ID:                         IT-43
   Purpose of Test:                 UC-01 and UC-07 email sending. REQ-01, REQ-09. Checks that email
                                    fails safely and that test addresses never receive real mail.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database. Setup:
-                                   No database. The mail settings are changed for each test and put
-                                   back after.
+  Test Environment:                Windows 10, Python 3.14. No database. Setup: No database. The
+                                   mail settings are changed for each test and put back after.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_an_email_with_emoji_prints_on_a_plain_console (with
                                    the virtual environment's Python). 2. setUp makes the objects the
@@ -2592,9 +2553,8 @@ IT-44  email to an unreachable mail server fails safely
   Test ID:                         IT-44
   Purpose of Test:                 UC-01 and UC-07 email sending. REQ-01, REQ-09. Checks that email
                                    fails safely and that test addresses never receive real mail.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database. Setup:
-                                   No database. The mail settings are changed for each test and put
-                                   back after.
+  Test Environment:                Windows 10, Python 3.14. No database. Setup: No database. The
+                                   mail settings are changed for each test and put back after.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_email_to_an_unreachable_mail_server_fails_safely
                                    (with the virtual environment's Python). 2. setUp makes the
@@ -2611,12 +2571,12 @@ IT-45  a report unverified for over 24 hours is deleted
   Test ID:                         IT-45
   Purpose of Test:                 Automatic deletion. REQ-02, REQ-10. Checks which accounts the
                                    hourly clean-up deletes.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: Accounts and reports made in the test,
-                                   with their times moved back; undone at the end.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   Accounts and reports made in the test, with their times moved
+                                   back; undone at the end.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_report_unverified_for_over_24_hours_is_deleted
                                    (with the virtual environment's Python). 2. setUp connects to
@@ -2632,12 +2592,12 @@ IT-46  an account unused for over 90 days is deleted
   Test ID:                         IT-46
   Purpose of Test:                 Automatic deletion. REQ-02, REQ-10. Checks which accounts the
                                    hourly clean-up deletes.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: Accounts and reports made in the test,
-                                   with their times moved back; undone at the end.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   Accounts and reports made in the test, with their times moved
+                                   back; undone at the end.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_an_account_unused_for_over_90_days_is_deleted (with
                                    the virtual environment's Python). 2. setUp connects to
@@ -2653,12 +2613,12 @@ IT-47  administrators are never deleted
   Test ID:                         IT-47
   Purpose of Test:                 Automatic deletion. REQ-02, REQ-10. Checks which accounts the
                                    hourly clean-up deletes.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables start empty, and the test runs in its own transaction,
-                                   undone at the end. Setup: Accounts and reports made in the test,
-                                   with their times moved back; undone at the end.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables start empty, and the
+                                   test runs in its own transaction, undone at the end. Setup:
+                                   Accounts and reports made in the test, with their times moved
+                                   back; undone at the end.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_administrators_are_never_deleted (with the virtual
                                    environment's Python). 2. setUp connects to lostpet_test and adds
@@ -2675,9 +2635,8 @@ IT-48  a weight that is not a number stops the server
   Purpose of Test:                 Settings in config.ini. All requirements that use a setting.
                                    Checks that a wrong setting stops the server with a clear
                                    message.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database. Setup:
-                                   No database. Each test changes one setting in memory and puts it
-                                   back.
+  Test Environment:                Windows 10, Python 3.14. No database. Setup: No database. Each
+                                   test changes one setting in memory and puts it back.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_weight_that_is_not_a_number_stops_the_server
                                    (with the virtual environment's Python). 2. setUp makes the
@@ -2694,9 +2653,8 @@ IT-49  a threshold over 1 stops the server
   Purpose of Test:                 Settings in config.ini. All requirements that use a setting.
                                    Checks that a wrong setting stops the server with a clear
                                    message.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database. Setup:
-                                   No database. Each test changes one setting in memory and puts it
-                                   back.
+  Test Environment:                Windows 10, Python 3.14. No database. Setup: No database. Each
+                                   test changes one setting in memory and puts it back.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_threshold_over_1_stops_the_server (with the
                                    virtual environment's Python). 2. setUp makes the objects the
@@ -2713,9 +2671,8 @@ IT-50  a fractional page size stops the server
   Purpose of Test:                 Settings in config.ini. All requirements that use a setting.
                                    Checks that a wrong setting stops the server with a clear
                                    message.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database. Setup:
-                                   No database. Each test changes one setting in memory and puts it
-                                   back.
+  Test Environment:                Windows 10, Python 3.14. No database. Setup: No database. Each
+                                   test changes one setting in memory and puts it back.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_fractional_page_size_stops_the_server (with the
                                    virtual environment's Python). 2. setUp makes the objects the
@@ -2732,9 +2689,8 @@ IT-51  a blank inactive days means never
   Purpose of Test:                 Settings in config.ini. All requirements that use a setting.
                                    Checks that a wrong setting stops the server with a clear
                                    message.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database. Setup:
-                                   No database. Each test changes one setting in memory and puts it
-                                   back.
+  Test Environment:                Windows 10, Python 3.14. No database. Setup: No database. Each
+                                   test changes one setting in memory and puts it back.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_blank_inactive_days_means_never (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -2750,11 +2706,11 @@ MT-01  the same photo and details score high
   Purpose of Test:                 UC-05 F2 to F4 compareReports in matching.py. REQ-07. Checks how
                                    a lost and a found report are scored and explained, with the AI's
                                    photo and text scores fixed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database. Setup:
-                                   No database. Photo similarity is fixed at 1.0 and description
-                                   similarity at 0.46. The lost report is a black and brown Mixed
-                                   Breed in Baltimore (21201); the found report is a black dog with
-                                   no breed 9.9 miles away, found 2 days earlier.
+  Test Environment:                Windows 10, Python 3.14. No database. Setup: No database. Photo
+                                   similarity is fixed at 1.0 and description similarity at 0.46.
+                                   The lost report is a black and brown Mixed Breed in Baltimore
+                                   (21201); the found report is a black dog with no breed 9.9 miles
+                                   away, found 2 days earlier.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_the_same_photo_and_details_score_high (with the
                                    virtual environment's Python). 2. setUp makes the objects the
@@ -2771,11 +2727,11 @@ MT-02  the order of the dates is ignored
   Purpose of Test:                 UC-05 F2 to F4 compareReports in matching.py. REQ-07. Checks how
                                    a lost and a found report are scored and explained, with the AI's
                                    photo and text scores fixed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database. Setup:
-                                   No database. Photo similarity is fixed at 1.0 and description
-                                   similarity at 0.46. The lost report is a black and brown Mixed
-                                   Breed in Baltimore (21201); the found report is a black dog with
-                                   no breed 9.9 miles away, found 2 days earlier.
+  Test Environment:                Windows 10, Python 3.14. No database. Setup: No database. Photo
+                                   similarity is fixed at 1.0 and description similarity at 0.46.
+                                   The lost report is a black and brown Mixed Breed in Baltimore
+                                   (21201); the found report is a black dog with no breed 9.9 miles
+                                   away, found 2 days earlier.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_the_order_of_the_dates_is_ignored (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -2792,11 +2748,11 @@ MT-03  reports too far apart are not compared
   Purpose of Test:                 UC-05 F2 to F4 compareReports in matching.py. REQ-07. Checks how
                                    a lost and a found report are scored and explained, with the AI's
                                    photo and text scores fixed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database. Setup:
-                                   No database. Photo similarity is fixed at 1.0 and description
-                                   similarity at 0.46. The lost report is a black and brown Mixed
-                                   Breed in Baltimore (21201); the found report is a black dog with
-                                   no breed 9.9 miles away, found 2 days earlier.
+  Test Environment:                Windows 10, Python 3.14. No database. Setup: No database. Photo
+                                   similarity is fixed at 1.0 and description similarity at 0.46.
+                                   The lost report is a black and brown Mixed Breed in Baltimore
+                                   (21201); the found report is a black dog with no breed 9.9 miles
+                                   away, found 2 days earlier.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_reports_too_far_apart_are_not_compared (with the
                                    virtual environment's Python). 2. setUp makes the objects the
@@ -2814,11 +2770,11 @@ MT-04  mixed breed counts as no breed
   Purpose of Test:                 UC-05 F2 to F4 compareReports in matching.py. REQ-07. Checks how
                                    a lost and a found report are scored and explained, with the AI's
                                    photo and text scores fixed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database. Setup:
-                                   No database. Photo similarity is fixed at 1.0 and description
-                                   similarity at 0.46. The lost report is a black and brown Mixed
-                                   Breed in Baltimore (21201); the found report is a black dog with
-                                   no breed 9.9 miles away, found 2 days earlier.
+  Test Environment:                Windows 10, Python 3.14. No database. Setup: No database. Photo
+                                   similarity is fixed at 1.0 and description similarity at 0.46.
+                                   The lost report is a black and brown Mixed Breed in Baltimore
+                                   (21201); the found report is a black dog with no breed 9.9 miles
+                                   away, found 2 days earlier.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_mixed_breed_counts_as_no_breed (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -2835,11 +2791,11 @@ MT-05  descriptions are compared only when both wrote details
   Purpose of Test:                 UC-05 F2 to F4 compareReports in matching.py. REQ-07. Checks how
                                    a lost and a found report are scored and explained, with the AI's
                                    photo and text scores fixed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database. Setup:
-                                   No database. Photo similarity is fixed at 1.0 and description
-                                   similarity at 0.46. The lost report is a black and brown Mixed
-                                   Breed in Baltimore (21201); the found report is a black dog with
-                                   no breed 9.9 miles away, found 2 days earlier.
+  Test Environment:                Windows 10, Python 3.14. No database. Setup: No database. Photo
+                                   similarity is fixed at 1.0 and description similarity at 0.46.
+                                   The lost report is a black and brown Mixed Breed in Baltimore
+                                   (21201); the found report is a black dog with no breed 9.9 miles
+                                   away, found 2 days earlier.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k
                                    test_descriptions_are_compared_only_when_both_wrote_details (with
@@ -2857,11 +2813,11 @@ MT-06  grey and silver agree
   Purpose of Test:                 UC-05 F2 to F4 compareReports in matching.py. REQ-07. Checks how
                                    a lost and a found report are scored and explained, with the AI's
                                    photo and text scores fixed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database. Setup:
-                                   No database. Photo similarity is fixed at 1.0 and description
-                                   similarity at 0.46. The lost report is a black and brown Mixed
-                                   Breed in Baltimore (21201); the found report is a black dog with
-                                   no breed 9.9 miles away, found 2 days earlier.
+  Test Environment:                Windows 10, Python 3.14. No database. Setup: No database. Photo
+                                   similarity is fixed at 1.0 and description similarity at 0.46.
+                                   The lost report is a black and brown Mixed Breed in Baltimore
+                                   (21201); the found report is a black dog with no breed 9.9 miles
+                                   away, found 2 days earlier.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_grey_and_silver_agree (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -2877,11 +2833,11 @@ MT-07  the reasons hold no values
   Purpose of Test:                 UC-05 F2 to F4 compareReports in matching.py. REQ-07. Checks how
                                    a lost and a found report are scored and explained, with the AI's
                                    photo and text scores fixed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database. Setup:
-                                   No database. Photo similarity is fixed at 1.0 and description
-                                   similarity at 0.46. The lost report is a black and brown Mixed
-                                   Breed in Baltimore (21201); the found report is a black dog with
-                                   no breed 9.9 miles away, found 2 days earlier.
+  Test Environment:                Windows 10, Python 3.14. No database. Setup: No database. Photo
+                                   similarity is fixed at 1.0 and description similarity at 0.46.
+                                   The lost report is a black and brown Mixed Breed in Baltimore
+                                   (21201); the found report is a black dog with no breed 9.9 miles
+                                   away, found 2 days earlier.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_the_reasons_hold_no_values (with the virtual
                                    environment's Python). 2. setUp makes the objects the test needs.
@@ -2897,11 +2853,11 @@ MT-08  a different sex and weight count against
   Purpose of Test:                 UC-05 F2 to F4 compareReports in matching.py. REQ-07. Checks how
                                    a lost and a found report are scored and explained, with the AI's
                                    photo and text scores fixed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database. Setup:
-                                   No database. Photo similarity is fixed at 1.0 and description
-                                   similarity at 0.46. The lost report is a black and brown Mixed
-                                   Breed in Baltimore (21201); the found report is a black dog with
-                                   no breed 9.9 miles away, found 2 days earlier.
+  Test Environment:                Windows 10, Python 3.14. No database. Setup: No database. Photo
+                                   similarity is fixed at 1.0 and description similarity at 0.46.
+                                   The lost report is a black and brown Mixed Breed in Baltimore
+                                   (21201); the found report is a black dog with no breed 9.9 miles
+                                   away, found 2 days earlier.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_different_sex_and_weight_count_against (with the
                                    virtual environment's Python). 2. setUp makes the objects the
@@ -2918,11 +2874,11 @@ MT-09  the search radius grows 3 miles a day up to 60
   Purpose of Test:                 UC-05 F2 to F4 compareReports in matching.py. REQ-07. Checks how
                                    a lost and a found report are scored and explained, with the AI's
                                    photo and text scores fixed.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer. No database. Setup:
-                                   No database. Photo similarity is fixed at 1.0 and description
-                                   similarity at 0.46. The lost report is a black and brown Mixed
-                                   Breed in Baltimore (21201); the found report is a black dog with
-                                   no breed 9.9 miles away, found 2 days earlier.
+  Test Environment:                Windows 10, Python 3.14. No database. Setup: No database. Photo
+                                   similarity is fixed at 1.0 and description similarity at 0.46.
+                                   The lost report is a black and brown Mixed Breed in Baltimore
+                                   (21201); the found report is a black dog with no breed 9.9 miles
+                                   away, found 2 days earlier.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_the_search_radius_grows_3_miles_a_day_up_to_60
                                    (with the virtual environment's Python). 2. setUp makes the
@@ -2939,15 +2895,15 @@ MT-10  the same beagle in two photos is matched
   Purpose of Test:                 UC-05 View AI-Assisted Potential Matches with the real AI models.
                                    REQ-04, REQ-07. Checks the AI's guesses and the match it finds
                                    for the same beagle in two different photos.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: The AI models loaded. A verified lost
-                                   beagle at Parkville, MD (beagle-lost.jpg) and a verified found
-                                   dog at ZIP 21234 with no breed (beagle-found.jpg, the same dog in
-                                   another photo). Photos: tests/photos, from Wikimedia Commons.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: The AI
+                                   models loaded. A verified lost beagle at Parkville, MD
+                                   (beagle-lost.jpg) and a verified found dog at ZIP 21234 with no
+                                   breed (beagle-found.jpg, the same dog in another photo). Photos:
+                                   tests/photos, from Wikimedia Commons.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_the_same_beagle_in_two_photos_is_matched (with the
                                    virtual environment's Python). 2. setUp empties the tables and
@@ -2964,15 +2920,15 @@ MT-11  the ai guesses dog as the species
   Purpose of Test:                 UC-05 View AI-Assisted Potential Matches with the real AI models.
                                    REQ-04, REQ-07. Checks the AI's guesses and the match it finds
                                    for the same beagle in two different photos.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: The AI models loaded. A verified lost
-                                   beagle at Parkville, MD (beagle-lost.jpg) and a verified found
-                                   dog at ZIP 21234 with no breed (beagle-found.jpg, the same dog in
-                                   another photo). Photos: tests/photos, from Wikimedia Commons.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: The AI
+                                   models loaded. A verified lost beagle at Parkville, MD
+                                   (beagle-lost.jpg) and a verified found dog at ZIP 21234 with no
+                                   breed (beagle-found.jpg, the same dog in another photo). Photos:
+                                   tests/photos, from Wikimedia Commons.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_the_ai_guesses_dog_as_the_species (with the virtual
                                    environment's Python). 2. setUp empties the tables and makes the
@@ -2989,15 +2945,15 @@ MT-12  the breed guesses come from the guessed species
   Purpose of Test:                 UC-05 View AI-Assisted Potential Matches with the real AI models.
                                    REQ-04, REQ-07. Checks the AI's guesses and the match it finds
                                    for the same beagle in two different photos.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: The AI models loaded. A verified lost
-                                   beagle at Parkville, MD (beagle-lost.jpg) and a verified found
-                                   dog at ZIP 21234 with no breed (beagle-found.jpg, the same dog in
-                                   another photo). Photos: tests/photos, from Wikimedia Commons.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: The AI
+                                   models loaded. A verified lost beagle at Parkville, MD
+                                   (beagle-lost.jpg) and a verified found dog at ZIP 21234 with no
+                                   breed (beagle-found.jpg, the same dog in another photo). Photos:
+                                   tests/photos, from Wikimedia Commons.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_the_breed_guesses_come_from_the_guessed_species
                                    (with the virtual environment's Python). 2. setUp empties the
@@ -3014,15 +2970,15 @@ MT-13  the photo gets a description
   Purpose of Test:                 UC-05 View AI-Assisted Potential Matches with the real AI models.
                                    REQ-04, REQ-07. Checks the AI's guesses and the match it finds
                                    for the same beagle in two different photos.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: The AI models loaded. A verified lost
-                                   beagle at Parkville, MD (beagle-lost.jpg) and a verified found
-                                   dog at ZIP 21234 with no breed (beagle-found.jpg, the same dog in
-                                   another photo). Photos: tests/photos, from Wikimedia Commons.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: The AI
+                                   models loaded. A verified lost beagle at Parkville, MD
+                                   (beagle-lost.jpg) and a verified found dog at ZIP 21234 with no
+                                   breed (beagle-found.jpg, the same dog in another photo). Photos:
+                                   tests/photos, from Wikimedia Commons.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_the_photo_gets_a_description (with the virtual
                                    environment's Python). 2. setUp empties the tables and makes the
@@ -3040,15 +2996,15 @@ MT-14  a cat photo rates below the same dog
   Purpose of Test:                 UC-05 View AI-Assisted Potential Matches with the real AI models.
                                    REQ-04, REQ-07. Checks the AI's guesses and the match it finds
                                    for the same beagle in two different photos.
-  Test Environment:                Windows 10 or Ubuntu, Python 3.11 or newer, PostgreSQL 18, with
-                                   the separate database lostpet_test built from
-                                   lost-pet-database.sql (the same tables as the real database). The
-                                   tables are emptied before the test, which uses the website's
-                                   routes through FastAPI's test client. Emails are kept by the
-                                   test, never sent. Setup: The AI models loaded. A verified lost
-                                   beagle at Parkville, MD (beagle-lost.jpg) and a verified found
-                                   dog at ZIP 21234 with no breed (beagle-found.jpg, the same dog in
-                                   another photo). Photos: tests/photos, from Wikimedia Commons.
+  Test Environment:                Windows 10, Python 3.14, PostgreSQL 18.6, with the separate
+                                   database lostpet_test built from lost-pet-database.sql (the same
+                                   tables as the real database). The tables are emptied before the
+                                   test, which uses the website's routes through FastAPI's test
+                                   client. Emails are kept by the test, never sent. Setup: The AI
+                                   models loaded. A verified lost beagle at Parkville, MD
+                                   (beagle-lost.jpg) and a verified found dog at ZIP 21234 with no
+                                   breed (beagle-found.jpg, the same dog in another photo). Photos:
+                                   tests/photos, from Wikimedia Commons.
   Test Steps:                      1. From the repository folder, run: python -m unittest discover
                                    tests -k test_a_cat_photo_rates_below_the_same_dog (with the
                                    virtual environment's Python). 2. setUp empties the tables and
