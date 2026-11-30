@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Moderation | Lost Pet Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <p class="brand">Lost Pet Tracker</p>
+
+        <nav class="main-nav" aria-label="Main">
+            <ul>
+                <li><a href="index.html">Report a pet</a></li>
+                <li><a href="my-reports.html">My report</a></li>
+                <li><a href="matches.html">Matches</a></li>
+                <li><a href="browse-reports.html">Browse reports</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="form-area when-signed-out">
+            <h1>Moderation</h1>
+
+            <p>
+                Sign in with an administrator account number. Administrator accounts are made
+                with <code>python database.py --add-admin</code>.
+            </p>
+
+            <form>
+                <label>
+                    Account number
+                    <input type="text" name="account_number" inputmode="numeric" autocomplete="off" maxlength="20" required>
+                </label>
+                <button type="submit" class="secondary" data-api="/api/code">Email me a code</button>
+
+                <label>
+                    Verification code
+                    <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+                </label>
+                <button type="submit" data-api="/api/signin" data-then="reloadPage">Sign in</button>
+
+                <p class="message" role="alert"></p>
+            </form>
+        </section>
+
+        <section class="form-area when-signed-in">
+            <h1>Moderation</h1>
+
+            <p>
+                Every report is listed here, newest first, including unverified, hidden and
+                closed ones. Hiding a report takes it out of search results and matching until
+                it is shown again. Deleting it removes the poster's whole account.
+            </p>
+
+            <form>
+                <div class="button-row">
+                    <button type="submit" class="secondary" data-api="/api/signout" data-then="reloadPage">Sign out</button>
+                </div>
+                <p class="message" role="alert"></p>
+            </form>
+
+            <h2>Latest actions</h2>
+            <ul id="admin-history"></ul>
+
+            <h2>Reports</h2>
+            <ul id="admin-reports" class="match-list photos"></ul>
+        </section>
+    </main>
+</body>
+</html>

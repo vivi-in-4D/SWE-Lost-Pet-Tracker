@@ -10,7 +10,7 @@
 
 <body>
     <header>
-        <a class="brand" href="index.html">Lost Pet Tracker</a>
+        <p class="brand">Lost Pet Tracker</p>
 
         <nav class="main-nav" aria-label="Main">
             <ul>
@@ -28,7 +28,7 @@
 
             <p>
                 Enter the account number from your verification email and ask for a code.
-                Then enter the code we email you.
+                Then enter the code sent to your email address.
             </p>
 
             <form>
@@ -53,11 +53,87 @@
 
             <div id="my-report" class="photos"></div>
 
-            <form data-api="/api/signout" data-then="reloadPage">
-                <button type="submit" class="secondary">Sign out</button>
+            <form>
+                <div class="button-row">
+                    <button type="submit" data-api="/api/my/close" data-then="reloadPage"
+                        data-confirm="Mark this report as closed? It leaves search results and matching.">The pet is home</button>
+                    <button type="submit" class="secondary" data-api="/api/my/delete" data-then="reloadPage"
+                        data-confirm="Delete your report, photos and account? This cannot be undone.">Delete my report</button>
+                    <button type="submit" class="secondary" data-api="/api/signout" data-then="reloadPage">Sign out</button>
+                </div>
                 <p class="message" role="alert"></p>
             </form>
         </section>
+
+        <section class="form-area when-signed-in">
+            <h1>Edit my report</h1>
+
+            <form id="edit-form" data-api="/api/my/update" data-then="reloadPage">
+                <label>
+                    Report title
+                    <input type="text" name="report_title" maxlength="100" required>
+                </label>
+
+                <label>
+                    Species
+                    <input type="text" name="species" list="species-list" maxlength="50" required>
+                </label>
+
+                <label>
+                    Breed <span class="optional">(optional)</span>
+                    <input type="text" name="breed" list="breed-list" maxlength="100">
+                </label>
+
+                <label>
+                    Weight in pounds <span class="optional">(optional)</span>
+                    <input type="number" name="weight" min="0.1" step="0.1">
+                </label>
+
+                <label>
+                    Sex <span class="optional">(optional)</span>
+                    <select name="sex">
+                        <option value="">Not sure</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </label>
+
+                <label>
+                    Where was the pet last seen or found?
+                    <input type="text" name="location" required>
+                </label>
+
+                <label>
+                    When was the pet last seen or found?
+                    <input type="datetime-local" name="last_seen_at" required>
+                </label>
+
+                <label>
+                    Pet colors
+                    <input type="text" name="colors" required>
+                </label>
+
+                <label>
+                    Pet markings <span class="optional">(optional, separate with commas)</span>
+                    <input type="text" name="markings">
+                </label>
+
+                <label>
+                    Details <span class="optional">(optional)</span>
+                    <textarea name="details" rows="4"></textarea>
+                </label>
+
+                <label>
+                    Add photos <span class="optional">(optional)</span>
+                    <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp" multiple>
+                </label>
+
+                <button type="submit">Save changes</button>
+                <p class="message" role="alert"></p>
+            </form>
+        </section>
+        <datalist id="species-list"></datalist>
+        <datalist id="breed-list"></datalist>
     </main>
 </body>
 </html>

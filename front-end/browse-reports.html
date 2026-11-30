@@ -10,7 +10,7 @@
 
 <body>
     <header>
-        <a class="brand" href="index.html">Lost Pet Tracker</a>
+        <p class="brand">Lost Pet Tracker</p>
 
         <nav class="main-nav" aria-label="Main">
             <ul>
@@ -26,113 +26,120 @@
         <section class="form-area" id="filter-section">
             <h1>Browse lost and found pets</h1>
 
-            <!-- handled by app.js -->
             <form id="filter-form" data-api="/api/browse" data-then="showResults">
+                <details class="filters">
+                    <summary>Filters</summary>
 
-                <fieldset>
-                    <legend>Report status</legend>
+                    <fieldset>
+                        <legend>Report status</legend>
 
-                    <label class="choice">
-                        <input type="radio" name="post_type" value="" checked>
-                        All reports
-                    </label>
+                        <label class="choice">
+                            <input type="radio" name="post_type" value="" checked>
+                            All reports
+                        </label>
 
-                    <label class="choice">
-                        <input type="radio" name="post_type" value="lost">
-                        Lost pets
-                    </label>
+                        <label class="choice">
+                            <input type="radio" name="post_type" value="lost">
+                            Lost pets
+                        </label>
 
-                    <label class="choice">
-                        <input type="radio" name="post_type" value="found">
-                        Found pets
-                    </label>
-                </fieldset>
-
-                <label>
-                    Species
-                    <select name="species">
-                        <option value="">Any species</option>
-                        <option value="dog">Dog</option>
-                        <option value="cat">Cat</option>
-                        <option value="other">Other</option>
-                    </select>
-                </label>
-
-                <!-- will not show if "Other" species is selected -->
-                <div id="breed-field">
-                    <label>
-                        Breed <span class="optional">(dogs and cats)</span>
-                        <input type="text" name="breed" maxlength="100" placeholder="e.g. Beagle">
-                    </label>
-                </div>
-
-                <label>
-                    Sex
-                    <select name="sex">
-                        <option value="">Any</option>
-                        <option value="male">Male</option>
-                        <option value="female">Female</option>
-                    </select>
-                </label>
-
-                <label>
-                    Pet colors
-                    <input type="text" name="colors" placeholder="e.g. Tan, white">
-                </label>
-                <p class="help">Separate several colors with commas. Reports that match any of them are shown.</p>
-
-                <fieldset>
-                    <legend>Location</legend>
+                        <label class="choice">
+                            <input type="radio" name="post_type" value="found">
+                            Found pets
+                        </label>
+                    </fieldset>
 
                     <label>
-                        Town, ZIP code or coordinates
-                        <input type="text" name="location" placeholder="e.g. New York, NY or 10001">
+                        Species
+                        <input type="text" name="species" list="species-list" maxlength="50" placeholder="Any species">
                     </label>
-                    <button type="button" id="use-location" class="secondary">Use my current location</button>
 
                     <label>
-                        Search distance
-                        <select name="radius">
-                            <option value="3">Within 3 miles</option>
-                            <option value="5">Within 5 miles</option>
-                            <option value="10" selected>Within 10 miles</option>
-                            <option value="20">Within 20 miles</option>
-                            <option value="50">Within 50 miles</option>
+                        Breed
+                        <input type="text" name="breed" list="breed-list" maxlength="100" placeholder="Any breed">
+                    </label>
+
+                    <label>
+                        Sex
+                        <select name="sex">
+                            <option value="">Any</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
                         </select>
                     </label>
-                </fieldset>
 
-                <fieldset>
-                    <legend>Date last seen or found</legend>
+                    <label>
+                        Pet colors
+                        <input type="text" name="colors" placeholder="e.g. Tan, white">
+                    </label>
+                    <p class="help">Separate several colors with commas. Reports that match any of them are shown.</p>
 
-                    <div class="range">
-                        <label>
-                            From
-                            <input type="date" name="date_from">
-                        </label>
-
-                        <label>
-                            To
-                            <input type="date" name="date_to">
-                        </label>
-                    </div>
-                </fieldset>
-
-                <fieldset>
-                    <legend>Size (weight in kilograms)</legend>
-
-                    <div class="range">
-                        <label>
-                            Minimum
-                            <input type="number" name="min_weight" min="0" step="0.1">
-                        </label>
+                    <fieldset>
+                        <legend>Location</legend>
 
                         <label>
-                            Maximum
-                            <input type="number" name="max_weight" min="0" step="0.1">
+                            Town, ZIP code or coordinates
+                            <input type="text" name="location" placeholder="e.g. New York, NY or 10001">
                         </label>
-                    </div>
-                </fieldset>
+                        <button type="button" id="use-location" class="secondary">Use my current location</button>
+
+                        <label>
+                            Search distance
+                            <select name="radius">
+                                <option value="3">Within 3 miles</option>
+                                <option value="5">Within 5 miles</option>
+                                <option value="10" selected>Within 10 miles</option>
+                                <option value="20">Within 20 miles</option>
+                                <option value="50">Within 50 miles</option>
+                            </select>
+                        </label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Date last seen or found</legend>
+
+                        <div class="range">
+                            <label>
+                                From
+                                <input type="date" name="date_from">
+                            </label>
+
+                            <label>
+                                To
+                                <input type="date" name="date_to">
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Size (weight in pounds)</legend>
+
+                        <div class="range">
+                            <label>
+                                Minimum
+                                <input type="number" name="min_weight" min="0" step="0.1">
+                            </label>
+
+                            <label>
+                                Maximum
+                                <input type="number" name="max_weight" min="0" step="0.1">
+                            </label>
+                        </div>
+                    </fieldset>
+                </details>
+
+                <label>
+                    Sort by
+                    <select name="sort">
+                        <option value="match" data-ai>AI match rating</option>
+                        <option value="image" data-ai>Photo match</option>
+                        <option value="text" data-ai>Written description match</option>
+                        <option value="attribute" data-ai>Details match</option>
+                        <option value="distance">Distance</option>
+                        <option value="last_seen">Last seen</option>
+                    </select>
+                </label>
+                <p class="help when-signed-out">Sign in on the My report page to rate each report against your own.</p>
 
                 <div class="button-row">
                     <button type="submit">Search reports</button>
@@ -145,7 +152,10 @@
         <section id="results-section" aria-label="Search results">
             <p id="results-status" role="status"></p>
             <ul id="report-list" class="match-list photos"></ul>
+            <div id="pager" class="button-row"></div>
         </section>
+        <datalist id="species-list"></datalist>
+        <datalist id="breed-list"></datalist>
     </main>
 
     <footer>

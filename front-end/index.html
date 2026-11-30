@@ -10,7 +10,7 @@
 
 <body>
     <header>
-        <a class="brand" href="index.html">Lost Pet Tracker</a>
+        <p class="brand">Lost Pet Tracker</p>
 
         <nav class="main-nav" aria-label="Main">
             <ul>
@@ -46,7 +46,7 @@
                     Email address
                     <input type="email" name="email_address" maxlength="255" autocomplete="email" required>
                 </label>
-                <p class="help">We email your account number and a verification code here.</p>
+                <p class="help">Your account number and a verification code are sent to this address.</p>
 
                 <label>
                     Who can see this email address?
@@ -76,21 +76,20 @@
 
                 <label>
                     Species
-                    <select name="species" required>
-                        <option value="">Select a species</option>
-                        <option value="dog">Dog</option>
-                        <option value="cat">Cat</option>
-                        <option value="other">Other</option>
-                    </select>
+                    <input type="text" name="species" list="species-list" maxlength="50" placeholder="e.g. dog, cat, etc." required>
                 </label>
+                <button type="button" class="secondary" data-suggest="species">Suggest species from photo</button>
+                <p class="suggestions" role="status"></p>
 
                 <label>
                     Breed <span class="optional">(optional)</span>
-                    <input type="text" name="breed" maxlength="100">
+                    <input type="text" name="breed" list="breed-list" maxlength="100">
                 </label>
+                <button type="button" class="secondary" data-suggest="breed">Suggest breed from photo</button>
+                <p class="suggestions" role="status"></p>
 
                 <label>
-                    Weight in kilograms <span class="optional">(optional)</span>
+                    Weight in pounds <span class="optional">(optional)</span>
                     <input type="number" name="weight" min="0.1" step="0.1">
                 </label>
 
@@ -116,7 +115,7 @@
 
                 <label>
                     Pet colors
-                    <input type="text" name="colors" placeholder="e.g. Tan and white" required>
+                    <input type="text" name="colors" placeholder="e.g. gray, brown" required>
                 </label>
 
                 <label>
@@ -126,14 +125,14 @@
 
                 <label>
                     Details <span class="optional">(optional)</span>
-                    <textarea name="details" rows="4" placeholder="Collar, behavior, microchip, anything that helps"></textarea>
+                    <textarea name="details" rows="4" placeholder="e.g. Collar, behavior, any details help"></textarea>
                 </label>
 
                 <label>
                     Photos
-                    <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp,.heic,image/*" multiple required>
+                    <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp" multiple required>
                 </label>
-                <p class="help">Up to 5 photos. JPG, PNG, WEBP or HEIC, 10 MB each.</p>
+                <p class="help">Up to 5 photos. JPG, PNG or WEBP, 10 MB each.</p>
 
                 <button type="submit">Submit report</button>
                 <p class="message" role="alert"></p>
@@ -144,7 +143,7 @@
             <h1>Check your email</h1>
 
             <p>
-                We emailed you a verification code. Enter it to make your report public.
+                A verification code has been sent to your email address. Enter it to make your report public.
                 Keep your account number: it is the only way to view your report later.
             </p>
 
@@ -163,6 +162,8 @@
                 <p class="message" role="alert"></p>
             </form>
         </section>
+        <datalist id="species-list"></datalist>
+        <datalist id="breed-list"></datalist>
     </main>
 
     <footer>
