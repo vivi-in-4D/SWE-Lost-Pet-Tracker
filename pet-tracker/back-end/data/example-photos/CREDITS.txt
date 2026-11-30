@@ -1,0 +1,12 @@
+Photos from Wikimedia Commons, resized to 800 px wide.
+
+beagle-lost.jpg: File:Our friend beagle Richard (2584431954).jpg by Nickolas Titkov from Moscow, Russian Federation, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Our_friend_beagle_Richard_(2584431954).jpg
+beagle-found.jpg: File:Our friend beagle Richard (2601514288).jpg by Nickolas Titkov from Moscow, Russian Federation, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Our_friend_beagle_Richard_(2601514288).jpg
+tabby.jpg: File:Orange Tabby Cat 2.jpg by Kalel Tonatiuh, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Orange_Tabby_Cat_2.jpg
+gray-cat.jpg: File:A British Shorthair grey cat with yellow eyes.jpg by George E. Koronaios, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:A_British_Shorthair_grey_cat_with_yellow_eyes.jpg
+rabbit.jpg: File:Heimtier 004 2023 08 26.jpg by Friedrich Haag, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Heimtier_004_2023_08_26.jpg
+parrot.jpg: File:Pet budgerigar close up view.jpg by মোঃ ওসমান গনি, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Pet_budgerigar_close_up_view.jpg
+labrador.jpg: File:Yellow Labrador Retriever 2.jpg by SixtyWeb, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Yellow_Labrador_Retriever_2.jpg
+golden.jpg: File:Dülmen, Hausdülmen, Golden Retriever -- 2022 -- 5945.jpg by Dietmar Rabich, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Hausd%C3%BClmen,_Golden_Retriever_--_2022_--_5945.jpg
+husky.jpg: File:Sled dog on Svalbard with heterochromia.jpg by AWeith, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Sled_dog_on_Svalbard_with_heterochromia.jpg
+black-dog.jpg: our own photo

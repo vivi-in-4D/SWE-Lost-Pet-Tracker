@@ -1,0 +1,22 @@
+dog: Affenpinscher, Afghan Hound, Airedale Terrier, Akita, Alaskan Malamute, American Bulldog, American Eskimo Dog, American Staffordshire Terrier, Anatolian Shepherd, Australian Cattle Dog, Australian Shepherd, Basenji, Basset Hound, Beagle, Bearded Collie, Belgian Malinois, Bernese Mountain Dog, Bichon Frise, Black and Tan Coonhound, Bloodhound, Bluetick Coonhound, Border Collie, Border Terrier, Borzoi, Boston Terrier, Boxer, Boykin Spaniel, Brittany, Brussels Griffon, Bull Terrier, Bulldog, Bullmastiff, Cairn Terrier, Cane Corso, Cardigan Welsh Corgi, Catahoula Leopard Dog, Cavalier King Charles Spaniel, Chesapeake Bay Retriever, Chihuahua, Chinese Crested, Chinese Shar-Pei, Chow Chow, Cockapoo, Cocker Spaniel, Collie, Coton de Tulear, Dachshund, Dalmatian, Doberman Pinscher, Dogo Argentino, English Setter, English Springer Spaniel, Flat-Coated Retriever, French Bulldog, German Shepherd, German Shorthaired Pointer, German Wirehaired Pointer, Giant Schnauzer, Goldendoodle, Golden Retriever, Great Dane, Great Pyrenees, Greyhound, Havanese, Irish Setter, Irish Wolfhound, Italian Greyhound, Jack Russell Terrier, Japanese Chin, Keeshond, Labradoodle, Labrador Retriever, Lhasa Apso, Maltese, Maltipoo, Mastiff, Miniature Pinscher, Miniature Schnauzer, Mixed Breed, Newfoundland, Norwegian Elkhound, Old English Sheepdog, Papillon, Pekingese, Pembroke Welsh Corgi, Pit Bull, Plott Hound, Pomeranian, Poodle, Portuguese Water Dog, Pug, Puggle, Rat Terrier, Redbone Coonhound, Rhodesian Ridgeback, Rottweiler, Saint Bernard, Saluki, Samoyed, Schipperke, Scottish Terrier, Shetland Sheepdog, Shiba Inu, Shih Tzu, Siberian Husky, Soft Coated Wheaten Terrier, Staffordshire Bull Terrier, Standard Schnauzer, Treeing Walker Coonhound, Vizsla, Weimaraner, West Highland White Terrier, Whippet, Wirehaired Pointing Griffon, Yorkshire Terrier
+cat: Abyssinian, American Bobtail, American Curl, American Shorthair, Balinese, Bengal, Birman, Bombay, British Longhair, British Shorthair, Burmese, Burmilla, Chartreux, Cornish Rex, Devon Rex, Domestic Longhair, Domestic Mediumhair, Domestic Shorthair, Egyptian Mau, Exotic Shorthair, Havana Brown, Himalayan, Japanese Bobtail, Korat, LaPerm, Maine Coon, Manx, Munchkin, Nebelung, Norwegian Forest Cat, Ocicat, Oriental Shorthair, Persian, Pixie-bob, Ragamuffin, Ragdoll, Russian Blue, Savannah, Scottish Fold, Selkirk Rex, Siamese, Siberian, Singapura, Snowshoe, Somali, Sphynx, Tonkinese, Toyger, Turkish Angora, Turkish Van
+rabbit: American Fuzzy Lop, Angora, Californian, Dutch, English Lop, English Spot, Flemish Giant, French Lop, Harlequin, Havana, Himalayan, Holland Lop, Jersey Wooly, Lionhead, Mini Lop, Mini Rex, Netherland Dwarf, New Zealand, Polish, Rex
+bird: African Grey Parrot, Amazon Parrot, Budgerigar, Caique, Canary, Cockatiel, Cockatoo, Conure, Dove, Eclectus Parrot, Finch, Lovebird, Macaw, Parrotlet, Pigeon, Quaker Parrot, Ringneck Parakeet
+guinea pig: Abyssinian, American, Coronet, Peruvian, Sheltie, Silkie, Skinny Pig, Teddy, Texel, White Crested
+hamster: Chinese, Dwarf Campbell, Roborovski, Syrian, Winter White
+ferret:
+rat:
+mouse:
+gerbil:
+chinchilla:
+hedgehog:
+horse: American Quarter Horse, Appaloosa, Arabian, Clydesdale, Friesian, Miniature Horse, Morgan, Mustang, Paint Horse, Percheron, Shetland Pony, Standardbred, Tennessee Walking Horse, Thoroughbred
+donkey:
+goat: Alpine, Boer, LaMancha, Nigerian Dwarf, Nubian, Pygmy, Saanen
+pig: Juliana, Kunekune, Pot-bellied Pig
+chicken: Australorp, Brahma, Cochin, Easter Egger, Leghorn, Orpington, Plymouth Rock, Rhode Island Red, Silkie, Sussex, Wyandotte
+duck: Call Duck, Khaki Campbell, Mallard, Muscovy, Pekin, Rouen, Runner Duck
+turtle: Box Turtle, Map Turtle, Musk Turtle, Painted Turtle, Red-eared Slider
+tortoise: Greek Tortoise, Hermann's Tortoise, Leopard Tortoise, Red-footed Tortoise, Russian Tortoise, Sulcata Tortoise
+snake: Ball Python, Boa Constrictor, Corn Snake, Garter Snake, Hognose Snake, King Snake, Milk Snake
+lizard: Bearded Dragon, Blue-tongued Skink, Chameleon, Crested Gecko, Green Iguana, Leopard Gecko, Uromastyx
