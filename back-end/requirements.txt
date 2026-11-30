@@ -1,5 +1,8 @@
-fastapi>=0.115
-uvicorn>=0.30
-psycopg[binary]>=3.2
-python-multipart>=0.0.9
-python-dotenv>=1.0
+fastapi==0.165.0
+uvicorn==0.55.0
+psycopg[binary]==3.3.9
+python-multipart==0.0.34
+cryptography==50.0.2
+pillow==13.0.0
+# for the tests (FastAPI's test client)
+httpx2==2.16.2
