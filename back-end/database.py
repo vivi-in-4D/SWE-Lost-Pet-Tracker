@@ -1,7 +1,17 @@
+"""
+settings, the database connection and the server key.
+
+    python database.py                  create the database and tables (once)
+    python database.py --reset          delete everything and start again
+    python database.py --add-admin      add an administrator, who signs in at /admin.html
+    python database.py --remove-admin   remove an administrator (their moderation log is kept)
+"""
+
 import base64
 import configparser
 import getpass
 import hashlib
+import json
 import secrets
 import shutil
 import sys
@@ -15,6 +25,7 @@ from psycopg.rows import dict_row
 
 BACKEND_FOLDER = Path(__file__).resolve().parent
 CONFIG_FILE = BACKEND_FOLDER / "config.ini"
+KEY_FILE = BACKEND_FOLDER / "server.key"
 SCHEMA_FILE = BACKEND_FOLDER.parent.parent / "lost-pet-database.sql"
 UPLOADS_FOLDER = BACKEND_FOLDER / "uploads"
 
@@ -24,10 +35,19 @@ MIN_PASSPHRASE_LENGTH = 8
 REQUIRED_SETTINGS = {
     "database": ("host", "port", "user", "name"),
     "site": ("port",),
+    "email": ("mode",),
+    "ai": ("enabled",),
+    "matching": (
+        "text_weight", "image_weight", "attribute_weight", "distance_weight",
+        "match_threshold", "base_radius_miles", "radius_growth_miles_per_day", "max_radius_miles",
+    ),
+    "accounts": ("code_lifetime_minutes", "unverified_hours", "inactive_days"),
+    "browse": ("reports_per_page",),
 }
+WEIGHTS = ("text_weight", "image_weight", "attribute_weight", "distance_weight")
 
 
-# ----- settings from config.ini -----
+# ----- settings -----
 
 def read_config():
     config = configparser.ConfigParser()
@@ -37,26 +57,53 @@ def read_config():
     for section, keys in REQUIRED_SETTINGS.items():
         for key in keys:
             if not config.has_option(section, key):
-                sys.exit(f"config.ini is missing '{key}' in the [{section}] section.")
-
+                sys.exit(f"In config.ini, the [{section}] section is missing {key}.")
     return config
+
+
+def read_numbers():
+    """[matching], [accounts] and [browse] as numbers. stops with a message if one is wrong."""
+    numbers = {}
+    for section in ("matching", "accounts", "browse"):
+        for key in REQUIRED_SETTINGS[section]:
+            text = CONFIG[section][key].strip()
+            if key == "inactive_days" and not text:
+                numbers[key] = None  # never delete inactive accounts
+                continue
+
+            try:
+                numbers[key] = float(text)
+            except ValueError:
+                sys.exit(f"In config.ini, {key} must be a number.")
+
+            # weights and radius growth may be 0
+            if key in WEIGHTS or key == "radius_growth_miles_per_day":
+                if numbers[key] < 0:
+                    sys.exit(f"In config.ini, {key} must be 0 or more.")
+            elif numbers[key] <= 0:
+                sys.exit(f"In config.ini, {key} must be more than 0.")
+
+    if not numbers["reports_per_page"].is_integer():
+        sys.exit("In config.ini, reports_per_page must be a whole number.")
+    if numbers["match_threshold"] > 1:
+        sys.exit("In config.ini, match_threshold must be between 0 and 1.")
+    if sum(numbers[key] for key in WEIGHTS) == 0:
+        sys.exit("In config.ini, at least one weight under [matching] must be more than 0.")
+    return numbers
 
 
 CONFIG = read_config()
 DATABASE = CONFIG["database"]
+SETTINGS = read_numbers()
 
-# typed in at start-up by ask_for_password and kept only in memory
+# typed in at start-up, kept only in memory
 PASSWORD = None
 
 
 # ----- connecting and running SQL -----
 
 def connect(database_name=None, **options):
-    """open a connection using the [database] settings in config.ini and the typed password.
-
-    inside a `with` block the connection commits at the end,
-    or rolls back if an error is raised.
-    """
+    """a connection. in a with block it commits at the end, or rolls back on an error."""
     return psycopg.connect(
         host=DATABASE["host"],
         port=DATABASE["port"],
@@ -69,23 +116,15 @@ def connect(database_name=None, **options):
 
 
 def query(conn, statement, values=(), one=False):
-    """run a statement and return its rows, or only the first row when one=True."""
+    """the rows, or only the first with one=True. None when nothing is returned."""
     cursor = conn.execute(statement, values)
-
     if cursor.description is None:
         return None
-
-    if one:
-        return cursor.fetchone()
-
-    return cursor.fetchall()
+    return cursor.fetchone() if one else cursor.fetchall()
 
 
 def insert(conn, table, **columns):
-    """insert one row and return it.
-
-    example: insert(conn, "PetColor", PostID=1, Color="tan")
-    """
+    """insert one row and return it, such as insert(conn, "PetColor", PostID=1, Color="tan")"""
     statement = sql.SQL("INSERT INTO {} ({}) VALUES ({}) RETURNING *").format(
         sql.Identifier(table.lower()),
         sql.SQL(", ").join(sql.Identifier(name.lower()) for name in columns),
@@ -94,19 +133,10 @@ def insert(conn, table, **columns):
     return conn.execute(statement, list(columns.values())).fetchone()
 
 
-# ----- lookups shared by the backend -----
-
-def settings(conn):
-    """the administrator settings in use: the newest row of the settings table."""
-    return query(
-        conn,
-        "SELECT * FROM Settings ORDER BY SettingsID DESC LIMIT 1",
-        one=True,
-    )
-
+# ----- shared lookups -----
 
 def two_factor_email(conn, account_id):
-    """the email row that receives an account's verification codes, or None."""
+    """the email row that gets the account's codes, or None"""
     return query(
         conn,
         """
@@ -121,7 +151,7 @@ def two_factor_email(conn, account_id):
 
 
 def contacts(conn, account_id):
-    """an account's contact methods as rows of type, value and visibility."""
+    """rows of type, value and visibility"""
     return query(
         conn,
         """
@@ -139,44 +169,59 @@ def contacts(conn, account_id):
 
 
 def load_report(conn, post_id):
-    """one report with its colors, markings and photo addresses, or None."""
+    """a report with colors, markings, photo addresses and AI guesses, or None"""
     report = query(conn, "SELECT * FROM Post WHERE PostID = %s", (post_id,), one=True)
     if report is None:
         return None
 
-    color_rows = query(
-        conn,
-        "SELECT Color FROM PetColor WHERE PostID = %s ORDER BY Color",
-        (post_id,),
-    )
-    marking_rows = query(
-        conn,
-        "SELECT Marking FROM PetMarking WHERE PostID = %s ORDER BY Marking",
-        (post_id,),
-    )
-    photo_rows = query(
-        conn,
-        "SELECT FilePath FROM Photo WHERE PostID = %s ORDER BY PhotoID",
-        (post_id,),
-    )
+    report["colors"] = column(conn, "SELECT Color FROM PetColor WHERE PostID = %s ORDER BY Color", post_id)
+    report["markings"] = column(conn, "SELECT Marking FROM PetMarking WHERE PostID = %s ORDER BY Marking", post_id)
 
-    report["colors"] = [row["color"] for row in color_rows]
-    report["markings"] = [row["marking"] for row in marking_rows]
-    report["photos"] = ["/uploads/" + row["filepath"] for row in photo_rows]
+    photos = column(conn, "SELECT FilePath FROM Photo WHERE PostID = %s ORDER BY PhotoID", post_id)
+    report["photos"] = ["/uploads/" + file_path for file_path in photos]
+
+    report["ai_species"] = ai_guesses(conn, post_id, "species")
+    report["ai_breeds"] = ai_guesses(conn, post_id, "breed")
+
+    descriptions = column(
+        conn,
+        "SELECT AIDescription FROM PhotoAIDescription WHERE PostID = %s ORDER BY PhotoID LIMIT 1",
+        post_id,
+    )
+    report["ai_description"] = descriptions[0] if descriptions else None
     return report
 
 
-# ----- typing in the password and passphrase -----
+def ai_guesses(conn, post_id, name):
+    """(value, share) pairs, likeliest first, averaged over the photos"""
+    rows = query(
+        conn,
+        """
+        SELECT AttributeValue AS value, sum(Confidence) AS share FROM AIAttribute
+        WHERE PostID = %s AND AttributeName = %s
+        GROUP BY AttributeValue ORDER BY share DESC
+        """,
+        (post_id, name),
+    )
+    total = sum(row["share"] for row in rows)
+    return [(row["value"], row["share"] / total) for row in rows]
+
+
+def column(conn, statement, post_id):
+    """the first value of each row"""
+    return [next(iter(row.values())) for row in query(conn, statement, (post_id,))]
+
+
+# ----- the password and passphrase -----
 
 def ask_for_password():
-    """ask for the database password without showing it, and check that it works."""
+    """ask for the database password (hidden) and check it works"""
     global PASSWORD
 
     print(
-        f"Database '{DATABASE['name']}' on {DATABASE['host']}:{DATABASE['port']}, "
-        f"user '{DATABASE['user']}' (change these in config.ini)"
+        f"Connecting to the database {DATABASE['name']} on {DATABASE['host']}:{DATABASE['port']} "
+        f"as the user {DATABASE['user']}. These are set in config.ini."
     )
-
     for _ in range(MAX_TRIES):
         PASSWORD = getpass.getpass("Database password: ")
         try:
@@ -189,19 +234,16 @@ def ask_for_password():
 
 
 def ask_for_server_key():
-    """ask for the server passphrase and return the secret key it unlocks."""
-    with connect() as conn:
-        stored = load_stored_key(conn)
-
+    """ask for the passphrase and return the key it unlocks"""
+    stored = load_stored_key()
     if stored is None:
         sys.exit(
-            "This database has no server key yet.\n"
-            "Run: python database.py --reset"
+            f"The server key file is missing: {KEY_FILE}\n"
+            "To make a new one, run python database.py --reset. This deletes every report."
         )
 
     for _ in range(MAX_TRIES):
-        passphrase = getpass.getpass("Server passphrase: ")
-        key = unlock_server_key(stored, passphrase)
+        key = unlock_server_key(stored, getpass.getpass("Server passphrase: "))
         if key is not None:
             return key
         print("That passphrase is not correct.")
@@ -210,7 +252,7 @@ def ask_for_server_key():
 
 
 def choose_passphrase():
-    """ask for a new server passphrase twice, without showing it."""
+    """ask for a new passphrase twice (hidden)"""
     while True:
         passphrase = getpass.getpass("Choose a server passphrase: ")
         if len(passphrase) < MIN_PASSPHRASE_LENGTH:
@@ -222,48 +264,39 @@ def choose_passphrase():
         print("The two passphrases did not match. Try again.")
 
 
-# ----- the server's secret key -----
-# a random key is made once and stored encrypted in the ServerKey table.
-# the encryption key comes from the passphrase through scrypt, a deliberately
-# slow hash, so guessing passphrases from a copy of the database is slow too.
+# ----- the server key -----
+# a random key, saved in server.key encrypted with a key made from the passphrase.
+# scrypt is deliberately slow, so guessing passphrases from a copy of the file is slow too.
 
 def passphrase_cipher(passphrase, kdf_salt):
-    key = hashlib.scrypt(
-        passphrase.encode(),
-        salt=kdf_salt,
-        n=2 ** 15,
-        r=8,
-        p=1,
-        maxmem=64 * 1024 * 1024,
-        dklen=32,
-    )
+    key = hashlib.scrypt(passphrase.encode(), salt=kdf_salt, n=2 ** 15, r=8, p=1, maxmem=64 * 1024 * 1024, dklen=32)
     return Fernet(base64.urlsafe_b64encode(key))
 
 
-def create_server_key(conn, passphrase):
-    """make a new random secret key, store it encrypted and return it."""
+def create_server_key(passphrase):
+    """make, save and return a new key"""
     secret_key = secrets.token_bytes(32)
     kdf_salt = secrets.token_bytes(16)
-    encrypted_key = passphrase_cipher(passphrase, kdf_salt).encrypt(secret_key)
-
-    insert(conn, "ServerKey", KdfSalt=kdf_salt, EncryptedKey=encrypted_key)
+    stored = {
+        "kdf_salt": base64.b64encode(kdf_salt).decode(),
+        "encrypted_key": passphrase_cipher(passphrase, kdf_salt).encrypt(secret_key).decode(),
+    }
+    KEY_FILE.write_text(json.dumps(stored, indent=2), encoding="utf-8")
     return secret_key
 
 
-def load_stored_key(conn):
-    """the ServerKey row, or None when the table or its row is missing."""
-    table = query(conn, "SELECT to_regclass('serverkey') AS name", one=True)
-    if table["name"] is None:
+def load_stored_key():
+    """server.key, or None when missing"""
+    if not KEY_FILE.exists():
         return None
-
-    return query(conn, "SELECT * FROM ServerKey", one=True)
+    return json.loads(KEY_FILE.read_text(encoding="utf-8"))
 
 
 def unlock_server_key(stored, passphrase):
-    """the decrypted secret key, or None when the passphrase is wrong."""
-    cipher = passphrase_cipher(passphrase, bytes(stored["kdfsalt"]))
+    """the key, or None for a wrong passphrase"""
+    cipher = passphrase_cipher(passphrase, base64.b64decode(stored["kdf_salt"]))
     try:
-        return cipher.decrypt(bytes(stored["encryptedkey"]))
+        return cipher.decrypt(stored["encrypted_key"].encode())
     except InvalidToken:
         return None
 
@@ -271,57 +304,99 @@ def unlock_server_key(stored, passphrase):
 # ----- creating the database -----
 
 def create_database_if_missing():
-    database_name = DATABASE["name"]
-
     with connect("postgres", autocommit=True) as server:
-        exists = query(
-            server,
-            "SELECT 1 FROM pg_database WHERE datname = %s",
-            (database_name,),
-            one=True,
-        )
-        if not exists:
-            server.execute(
-                sql.SQL("CREATE DATABASE {}").format(sql.Identifier(database_name))
-            )
+        if not query(server, "SELECT 1 FROM pg_database WHERE datname = %s", (DATABASE["name"],), one=True):
+            server.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(DATABASE["name"])))
 
 
 def has_reports(conn):
-    table = query(conn, "SELECT to_regclass('post') AS name", one=True)
-    if table["name"] is None:
+    if query(conn, "SELECT to_regclass('post') AS name", one=True)["name"] is None:
         return False
-
-    count = query(conn, "SELECT count(*) AS total FROM Post", one=True)
-    return count["total"] > 0
+    return query(conn, "SELECT count(*) AS total FROM Post", one=True)["total"] > 0
 
 
 def create_tables(passphrase):
-    """create every table from the schema file, then the server key."""
+    """tables from the schema file, a new server key, and no old photos"""
     with connect() as conn:
         conn.execute(SCHEMA_FILE.read_text(encoding="utf-8"))
-        create_server_key(conn, passphrase)
 
+    create_server_key(passphrase)
     shutil.rmtree(UPLOADS_FOLDER, ignore_errors=True)
 
 
+def remove_admins(conn, email):
+    """delete the administrator accounts whose codes go to email. returns how many."""
+    rows = query(
+        conn,
+        """
+        DELETE FROM Account WHERE AccountID IN (
+            SELECT Admin.AccountID
+            FROM Admin
+            JOIN UseFor2FA USING (AccountID)
+            JOIN Email USING (AccountID, ContactID)
+            WHERE lower(Email.EmailAddress) = lower(%s)
+        )
+        RETURNING AccountID
+        """,
+        (email.strip(),),
+    )
+    return len(rows)
+
+
+# ----- the command -----
+
+def add_admin():
+    # imported here, since backend.py imports this file
+    import backend
+
+    ask_for_password()
+    backend.SECRET_KEY = ask_for_server_key()
+    email = input("Email address for the new administrator: ")
+    try:
+        with connect() as conn:
+            account_number = backend.create_admin(conn, email)
+    except backend.ValidationError as error:
+        sys.exit(error.message)
+
+    print(
+        f"The administrator account is ready. Its account number is {account_number}.\n"
+        f"Sign in at {backend.SITE_ADDRESS}/admin.html with that number and a code sent to {email.strip()}."
+    )
+
+
+def remove_admin():
+    ask_for_password()
+    email = input("Email address of the administrator to remove: ")
+    with connect() as conn:
+        removed = remove_admins(conn, email)
+
+    if not removed:
+        sys.exit(f"No administrator receives codes at {email.strip()}.")
+    print(f"The administrator for {email.strip()} is removed. Their moderation history is kept.")
+
+
 def main():
-    reset = "--reset" in sys.argv
-    database_name = DATABASE["name"]
+    if "--add-admin" in sys.argv:
+        return add_admin()
+    if "--remove-admin" in sys.argv:
+        return remove_admin()
 
     ask_for_password()
     create_database_if_missing()
 
     with connect() as conn:
-        if has_reports(conn) and not reset:
+        if has_reports(conn) and "--reset" not in sys.argv:
             sys.exit(
                 "The database already holds reports.\n"
                 "To delete them and start again, run: python database.py --reset"
             )
 
-    passphrase = choose_passphrase()
-    create_tables(passphrase)
-    print(f"Database '{database_name}' is ready. Start the site with: python server.py")
+    create_tables(choose_passphrase())
+    print(f"Database '{DATABASE['name']}' is ready. Start the site with: python server.py")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit("\nStopped.")
