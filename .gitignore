@@ -1,4 +1,9 @@
-.venv
+.venv/
 .env
-__pycache__
-uploads
+__pycache__/
+*.pyc
+
+pet-tracker/back-end/uploads/
+pet-tracker/back-end/dev-outbox/
+pet-tracker/back-end/server.key
+pet-tracker/back-end/example-accounts.txt
